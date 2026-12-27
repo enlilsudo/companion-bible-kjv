@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Companion Bible — Curso Gilead · Estudos Bíblicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Crimson+Pro:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Sonnet */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+      --church-opacity: 0.085;
+      --surface-veil: rgb(245 239 224 / 0.84);
+      --surface-veil-low: rgb(248 243 231 / 0.92);
+
+      /* Shared tokens */
+      --positive: #2f4a3a;
+      --warning: #7a5218;
+      --focus: #6b1424;
+
+      /* Type scale — Narrative (adjusted slightly up for Cormorant x-height) */
+      --display-size: clamp(2.6rem, 1.5rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.55rem);
+      --body-size: clamp(1.125rem, 1.04rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Translucent Medieval Church Architectural Backdrop */
+    .church-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: var(--church-opacity);
+      color: var(--on-surface);
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .church-backdrop svg {
+      width: min(1240px, 118vw);
+      height: 100vh;
+      max-height: 1050px;
+      stroke: currentColor;
+      fill: none;
+    }
+    .church-backdrop .stone-accent {
+      stroke: var(--outline);
+    }
+    .church-backdrop .rose-fill {
+      fill: var(--primary);
+      fill-opacity: 0.14;
+      stroke: currentColor;
+    }
+
+    /* Page Shell & Vignette */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+    }
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: visible;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 500;
+      font-style: italic;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+    }
+    h2 {
+      font-weight: 500;
+      font-style: italic;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      font-variant-numeric: oldstyle-nums;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+    }
+    .muted-ink {
+      color: var(--on-surface-variant);
+    }
+    .measure {
+      max-width: 65ch;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    /* Sonnet Defining Treatments */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-xl);
+      background-color: var(--surface-veil);
+      text-align: center;
+    }
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.6em;
+      line-height: 0.85;
+      padding: 0.06em 0.09em 0 0;
+      color: var(--primary);
+    }
+    .ruled {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+    }
+    .section-header .label-voice {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-subtitle {
+      max-width: 58ch;
+      margin: var(--space-sm) auto 0;
+      color: var(--on-surface-variant);
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.24em;
+      line-height: 1.52;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      max-width: 44ch;
+      margin: var(--space-md) 0;
+    }
+    .verse-ref {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* Frontispiece & Navigation */
+    .frontispiece-title {
+      margin: var(--space-sm) auto var(--space-md);
+      max-width: 18ch;
+    }
+    .frontispiece-title em {
+      color: var(--primary);
+      font-style: italic;
+    }
+    .frontispiece-lede {
+      max-width: 60ch;
+      margin: 0 auto var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 1.18rem;
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding-block: var(--space-sm);
+      border-top: var(--gilt-rule-soft);
+      border-bottom: var(--gilt-rule-soft);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-link {
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+      transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-middot {
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Backdrop opacity control */
+    .backdrop-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .backdrop-controls .control-caption {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    /* Buttons & Tags */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1.15rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 0.18rem 0.65rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .tag-primary {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Key Figures Row */
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      text-align: center;
+      background-color: var(--surface-veil);
+    }
+    .figure-item {
+      padding-inline: var(--space-sm);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.1rem, 1.7rem + 1.5vw, 3rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-block: var(--space-xs);
+    }
+    .figure-caption {
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section I: Hermeneutical Dialogue Explorer */
+    .lens-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding-block: var(--space-xl);
+      background-color: var(--surface-veil);
+    }
+    .lens-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lens-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+      color: var(--on-surface);
+      font-family: inherit;
+    }
+    .lens-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .lens-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .lens-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .lens-btn[aria-selected="true"] .lens-btn-title {
+      color: var(--primary);
+    }
+    .lens-btn-meta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--on-surface-variant);
+    }
+    .lens-detail {
+      background-color: var(--surface-container-low);
+      border-left: var(--gilt-rule);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lens-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+      padding-top: var(--space-md);
+    }
+    .lens-kv-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Section II: Double-Margin Passage Reader (Companion Bible layout) */
+    .passage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .companion-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      background-color: var(--surface-veil-low);
+    }
+    .companion-text-col {
+      padding: var(--space-xl) var(--space-xl) var(--space-xl) var(--space-lg);
+      border-right: var(--gilt-rule);
+    }
+    .companion-margin-col {
+      padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-xl);
+      background-color: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .passage-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+      margin-bottom: var(--space-md);
+    }
+    .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .verse-row {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .verse-row:hover {
+      background-color: var(--surface-container);
+    }
+    .verse-row.is-active {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+    .verse-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-right: var(--space-sm);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .gloss-chip {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--secondary);
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: inherit;
+      font-style: italic;
+      padding: 0 var(--space-xs);
+      cursor: pointer;
+    }
+    .gloss-chip:hover {
+      background-color: var(--surface-container);
+    }
+    .chiasm-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+      border-bottom: var(--gilt-rule-soft);
+      background-color: var(--surface-container-low);
+    }
+    .chiasm-lines {
+      list-style: none;
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chiasm-line {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .chiasm-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-block;
+      min-width: 2.2rem;
+    }
+    .margin-note-card {
+      border-top: var(--gilt-rule-soft);
+      padding-top: var(--space-md);
+    }
+    .margin-note-card:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .original-term {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    /* Section III: Canonical Chart + 66 Books Explorer */
+    .canon-chart-wrap {
+      background-color: var(--surface-veil-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .canon-bar-track {
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      border: var(--gilt-rule-soft);
+      margin-top: var(--space-md);
+      overflow: hidden;
+    }
+    .canon-segment {
+      border: none;
+      border-right: 1px solid var(--background);
+      padding: var(--space-xs);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      overflow: hidden;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .canon-segment:last-child { border-right: none; }
+    .canon-segment:hover { opacity: 0.88; }
+    .canon-segment[aria-pressed="true"] {
+      outline: 2px solid var(--on-surface);
+      outline-offset: -2px;
+    }
+    .seg-pentateuco { background-color: var(--data-1); }
+    .seg-historicos { background-color: var(--data-2); }
+    .seg-poeticos { background-color: var(--data-4); }
+    .seg-profetas-maiores { background-color: var(--primary); }
+    .seg-profetas-menores { background-color: var(--on-surface-variant); }
+    .seg-evangelhos { background-color: var(--secondary); }
+    .seg-paulinas { background-color: var(--data-4); }
+    .seg-gerais { background-color: var(--on-surface); }
+
+    .canon-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .canon-legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .canon-legend-item:hover {
+      color: var(--primary);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+    .sonnet-input,
+    .sonnet-select,
+    .sonnet-textarea {
+      width: 100%;
+      min-height: 44px;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--on-surface);
+      border-radius: 0;
+      padding: 0.55rem 0.4rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .sonnet-select {
+      padding-right: 1.75rem;
+      cursor: pointer;
+    }
+    .sonnet-input:focus,
+    .sonnet-select:focus,
+    .sonnet-textarea:focus {
+      outline: none;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* 66 Books Split Workspace (Spatial Contiguity) */
+    .books-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .books-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--gilt-rule-soft);
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--gilt-rule-soft);
+      border-left: var(--gilt-rule-soft);
+      background-color: var(--surface-veil);
+    }
+    .book-tile {
+      background: transparent;
+      border: none;
+      border-right: var(--gilt-rule-soft);
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 112px;
+      transition: background-color var(--dur-short) var(--ease-out);
+      color: var(--on-surface);
+      font-family: inherit;
+    }
+    .book-tile:hover {
+      background-color: var(--surface-container-low);
+    }
+    .book-tile.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .book-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .book-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .book-studied-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .book-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+    .book-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Adjacent Book Detail Panel */
+    .book-detail-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .book-detail-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-block: var(--gilt-rule-soft);
+      padding-block: var(--space-sm);
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Section IV: Gilead Study Notebook */
+    .notebook-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-xl);
+    }
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .note-entry {
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-sm);
+    }
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      min-height: 1.3em;
+    }
+    .empty-state {
+      padding: var(--space-lg);
+      border: var(--gilt-rule-soft);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .lens-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .figures-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lens-workbench { grid-template-columns: 1fr; }
+      .companion-spread { grid-template-columns: 1fr; }
+      .companion-text-col { border-right: none; border-bottom: var(--gilt-rule); }
+      .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .books-workspace { grid-template-columns: 1fr; }
+      .book-detail-panel { position: static; }
+      .canon-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notebook-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm) var(--space-2xl); gap: var(--space-xl); }
+      .gilt-frame { padding: var(--space-lg) var(--space-md); }
+      .figures-row { grid-template-columns: 1fr; gap: var(--space-md); }
+      .filter-bar { grid-template-columns: 1fr; }
+      .canon-legend { grid-template-columns: 1fr; }
+      .companion-text-col, .companion-margin-col { padding: var(--space-md); }
+      .canon-bar-track { min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Translucent Medieval Church Architectural Backdrop -->
+  <div class="church-backdrop" id="church-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1200 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+      <!-- Outer Gothic Nave Elevation & Ribbed Vaulting -->
+      <g stroke-width="1.2">
+        <!-- Main Nave Pointed Arch -->
+        <path d="M 160 980 L 160 440 Q 160 150 600 40 Q 1040 150 1040 440 L 1040 980" />
+        <path d="M 190 980 L 190 450 Q 190 175 600 72 Q 1010 175 1010 450 L 1010 980" stroke-width="0.9" />
+        <!-- Inner Sanctuary Choir Arch -->
+        <path d="M 320 980 L 320 500 Q 320 265 600 175 Q 880 265 880 500 L 880 980" />
+        <path d="M 342 980 L 342 508 Q 342 285 600 202 Q 858 285 858 508 L 858 980" stroke-width="0.8" />
+
+        <!-- Vault Ribs converging on Keystone -->
+        <path d="M 160 440 Q 360 220 600 40" class="stone-accent" stroke-width="1.1" />
+        <path d="M 1040 440 Q 840 220 600 40" class="stone-accent" stroke-width="1.1" />
+        <path d="M 320 500 Q 450 320 600 175" class="stone-accent" stroke-width="0.9" />
+        <path d="M 880 500 Q 750 320 600 175" class="stone-accent" stroke-width="0.9" />
+        <line x1="600" y1="40" x2="600" y2="175" class="stone-accent" stroke-width="1" />
+
+        <!-- Left & Right Aisle Pointed Arcades -->
+        <path d="M 60 980 L 60 560 Q 60 410 160 360" />
+        <path d="M 1140 980 L 1140 560 Q 1140 410 1040 360" />
+        <path d="M 215 980 L 215 620 Q 215 510 267 470 Q 320 510 320 620 L 320 980" />
+        <path d="M 880 980 L 880 620 Q 880 510 932 470 Q 985 510 985 620 L 985 980" />
+
+        <!-- Triforium Gallery Arches -->
+        <path d="M 220 440 L 220 390 Q 245 360 270 390 L 270 440" stroke-width="0.8" />
+        <path d="M 270 440 L 270 390 Q 295 360 320 390 L 320 440" stroke-width="0.8" />
+        <path d="M 880 440 L 880 390 Q 905 360 930 390 L 930 440" stroke-width="0.8" />
+        <path d="M 930 440 L 930 390 Q 955 360 980 390 L 980 440" stroke-width="0.8" />
+
+        <!-- Clustered Stone Piers & Capitals -->
+        <line x1="175" y1="440" x2="175" y2="980" stroke-width="0.7" />
+        <line x1="331" y1="500" x2="331" y2="980" stroke-width="0.7" />
+        <line x1="869" y1="500" x2="869" y2="980" stroke-width="0.7" />
+        <line x1="1025" y1="440" x2="1025" y2="980" stroke-width="0.7" />
+        <rect x="150" y="436" width="50" height="10" />
+        <rect x="312" y="496" width="38" height="9" />
+        <rect x="850" y="496" width="38" height="9" />
+        <rect x="1000" y="436" width="50" height="10" />
+
+        <!-- Central Gothic Rose Window (Rosácea Medieval) -->
+        <g transform="translate(600, 355)">
+          <circle cx="0" cy="0" r="132" stroke-width="1.6" />
+          <circle cx="0" cy="0" r="118" class="stone-accent" stroke-width="1.1" />
+          <circle cx="0" cy="0" r="76" stroke-width="1" />
+          <circle cx="0" cy="0" r="28" class="rose-fill" stroke-width="1.2" />
+          <!-- 12 Radial Mullions & Lancet Petals -->
+          <line x1="0" y1="-118" x2="0" y2="118" stroke-width="0.9" />
+          <line x1="-118" y1="0" x2="118" y2="0" stroke-width="0.9" />
+          <line x1="-83" y1="-83" x2="83" y2="83" stroke-width="0.9" />
+          <line x1="-83" y1="83" x2="83" y2="-83" stroke-width="0.9" />
+          <line x1="-59" y1="-102" x2="59" y2="102" stroke-width="0.7" />
+          <line x1="-102" y1="-59" x2="102" y2="59" stroke-width="0.7" />
+          <line x1="-102" y1="59" x2="102" y2="-59" stroke-width="0.7" />
+          <line x1="-59" y1="102" x2="59" y2="-102" stroke-width="0.7" />
+          <!-- Outer Quatrefoil Ring -->
+          <circle cx="0" cy="-97" r="14" class="stone-accent" />
+          <circle cx="48" cy="-84" r="14" class="stone-accent" />
+          <circle cx="84" cy="-48" r="14" class="stone-accent" />
+          <circle cx="97" cy="0" r="14" class="stone-accent" />
+          <circle cx="84" cy="48" r="14" class="stone-accent" />
+          <circle cx="48" cy="84" r="14" class="stone-accent" />
+          <circle cx="0" cy="97" r="14" class="stone-accent" />
+          <circle cx="-48" cy="84" r="14" class="stone-accent" />
+          <circle cx="-84" cy="48" r="14" class="stone-accent" />
+          <circle cx="-97" cy="0" r="14" class="stone-accent" />
+          <circle cx="-84" cy="-48" r="14" class="stone-accent" />
+          <circle cx="-48" cy="-84" r="14" class="stone-accent" />
+        </g>
+
+        <!-- Three Choir Lancet Windows below Rose Window -->
+        <g>
+          <path d="M 430 820 L 430 570 Q 430 520 470 495 Q 510 520 510 570 L 510 820 Z" stroke-width="1" />
+          <path d="M 550 820 L 550 545 Q 550 485 600 455 Q 650 485 650 545 L 650 820 Z" stroke-width="1.2" />
+          <path d="M 690 820 L 690 570 Q 690 520 730 495 Q 770 520 770 570 L 770 820 Z" stroke-width="1" />
+          <!-- Trefoil heads in lancets -->
+          <circle cx="600" cy="520" r="18" class="stone-accent" stroke-width="0.9" />
+          <circle cx="470" cy="555" r="13" class="stone-accent" stroke-width="0.8" />
+          <circle cx="730" cy="555" r="13" class="stone-accent" stroke-width="0.8" />
+          <line x1="600" y1="538" x2="600" y2="820" stroke-width="0.7" />
+        </g>
+
+        <!-- Altar Steps & Stone Nave Floor Perspective -->
+        <line x1="160" y1="860" x2="1040" y2="860" stroke-width="1" />
+        <line x1="120" y1="900" x2="1080" y2="900" stroke-width="0.9" />
+        <line x1="60" y1="950" x2="1140" y2="950" stroke-width="0.9" />
+        <line x1="420" y1="860" x2="260" y2="980" stroke-width="0.7" />
+        <line x1="510" y1="860" x2="430" y2="980" stroke-width="0.7" />
+        <line x1="690" y1="860" x2="770" y2="980" stroke-width="0.7" />
+        <line x1="780" y1="860" x2="940" y2="980" stroke-width="0.7" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- OPENING TITLE BLOCK (Single Gilt Double Frame) -->
+      <header class="gilt-frame">
+        <span class="label-voice">Curso Gilead · Compêndio de Estudos Bíblicos</span>
+        <h1 class="frontispiece-title">
+          A <em>Companion Bible</em> &amp; os 66 Livros das Escrituras
+        </h1>
+        <p class="frontispiece-lede">
+          Um guia interativo em língua portuguesa sobre a arquitetura editorial da <em>Companion Bible</em> de E. W. Bullinger, em diálogo com os métodos interpretativos reunidos por John Barton, acompanhado de passagens comentadas e do catálogo integral do cânon bíblico.
+        </p>
+
+        <nav class="nav-strip" aria-label="Seções do compêndio">
+          <button type="button" class="nav-link" onclick="scrollToSection('secao-metodo')">Método &amp; Hermenêutica</button>
+          <span class="nav-middot" aria-hidden="true">·</span>
+          <button type="button" class="nav-link" onclick="scrollToSection('secao-passagens')">Passagens Comentadas</button>
+          <span class="nav-middot" aria-hidden="true">·</span>
+          <button type="button" class="nav-link" onclick="scrollToSection('secao-livros')">Os 66 Livros</button>
+          <span class="nav-middot" aria-hidden="true">·</span>
+          <button type="button" class="nav-link" onclick="scrollToSection('secao-caderno')">Caderno Gilead</button>
+        </nav>
+
+        <div class="backdrop-controls" role="group" aria-label="Controle de transparência do fundo de igreja medieval">
+          <span class="control-caption">Fundo de Igreja Medieval:</span>
+          <button type="button" class="btn btn-secondary btn-sm btn-toggle" id="bg-mode-subtle" aria-pressed="true" onclick="setChurchOpacity('subtle')">Sutil</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-toggle" id="bg-mode-visible" aria-pressed="false" onclick="setChurchOpacity('visible')">Visível</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-toggle" id="bg-mode-off" aria-pressed="false" onclick="setChurchOpacity('off')">Oculto</button>
+        </div>
+      </header>
+
+      <!-- KEY FIGURES STRIP -->
+      <section class="ruled figures-row reveal-section" aria-label="Números fundamentais do cânon e da edição">
+        <div class="figure-item">
+          <span class="label-voice">Cânon Integral</span>
+          <div class="figure-value">66</div>
+          <div class="figure-caption">39 no Antigo Testamento · 27 no Novo</div>
+        </div>
+        <div class="figure-item">
+          <span class="label-voice">Extensão</span>
+          <div class="figure-value">1.189</div>
+          <div class="figure-caption">929 capítulos no AT · 260 no NT</div>
+        </div>
+        <div class="figure-item">
+          <span class="label-voice">Aparato Bullinger</span>
+          <div class="figure-value">198</div>
+          <div class="figure-caption">Apêndices críticos, lexicais e cronológicos</div>
+        </div>
+        <div class="figure-item">
+          <span class="label-voice">Progresso Gilead</span>
+          <div class="figure-value" id="hero-studied-count">0 / 66</div>
+          <div class="figure-caption">Livros marcados no seu caderno de estudo</div>
+        </div>
+      </section>
+
+      <!-- SECTION I: METHOD & HERMENEUTICS -->
+      <section id="secao-metodo" class="reveal-section">
+        <div class="section-header">
+          <span class="label-voice">Parte I · Arquitetura Editorial</span>
+          <h2>A Página de Margem Dupla e o Diálogo Crítico</h2>
+          <p class="section-subtitle">
+            Como a disposição estrutural concebida por Ethelbert William Bullinger ilumina o texto sagrado e conversa com as grandes tradições exegéticas.
+          </p>
+        </div>
+
+        <div class="measure">
+          <p class="drop-cap">
+            Publicada originalmente em seis fascículos entre 1909 e 1922, <em>The Companion Bible</em> distinguiu-se de qualquer outra edição de estudo do início do século XX por abandonar o comentário devocional genérico em favor de uma engenharia textual rigorosa. Em cada página, a coluna esquerda apresenta o texto bíblico disposto por sentido e simetria, enquanto a coluna direita registra notas sobre termos hebraicos e gregos, títulos divinos, cronologia comparada, figuras de linguagem e remissões a 198 apêndices especializados.
+          </p>
+          <p>
+            No ambiente acadêmico do Curso Gilead, essa leitura minuciosa ganha ainda mais profundidade quando colocada em diálogo com os métodos reunidos em <em>The Cambridge Companion to Biblical Interpretation</em>, organizado por John Barton. Enquanto Bullinger privilegia a unidade interna do texto e suas estruturas quiásticas, a tradição crítica mapeia a formação histórica dos livros, a retórica deuteronômica, o paralelismo dinâmico da poesia hebraica, a evolução da apocalíptica e as múltiplas vozes da teologia neotestamentária.
+          </p>
+        </div>
+
+        <div class="lens-workbench card-wrapper" aria-label="Explorador de chaves hermenêuticas">
+          <div>
+            <span class="label-voice" style="display:block; margin-bottom: var(--space-sm);">Selecione uma chave de leitura</span>
+            <div class="lens-list" id="lens-list" role="tablist" aria-label="Métodos interpretativos">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="lens-detail" id="lens-detail" role="tabpanel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION II: HIGHLIGHTED PASSAGES WITH TEXTUAL COMMENTARY -->
+      <section id="secao-passagens" class="reveal-section">
+        <div class="section-header">
+          <span class="label-voice">Parte II · Leitura Comentada</span>
+          <h2>Passagens em Destaque com Comentário Marginal</h2>
+          <p class="section-subtitle">
+            Escolha um trecho bíblico e clique em qualquer versículo ou expressão sublinhada para inspecionar as notas estruturais da Companion Bible e o comentário histórico-literário.
+          </p>
+        </div>
+
+        <div class="passage-tabs" id="passage-tabs" role="tablist" aria-label="Passagens selecionadas">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="companion-spread" id="companion-spread">
+          <div class="companion-text-col">
+            <div class="passage-meta-bar">
+              <div>
+                <span class="label-voice" id="passage-division-label">Pentateuco</span>
+                <h3 id="passage-title">Gênesis 1:1–5</h3>
+              </div>
+              <span class="tag" id="passage-theme-tag">Criação &amp; Estrutura</span>
+            </div>
+
+            <div class="verse-list" id="passage-verses">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="chiasm-box" id="chiasm-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); flex-wrap:wrap;">
+                <span class="label-voice">Esquema Estrutural (Estilo Companion Bible)</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="toggle-chiasm-btn" onclick="toggleChiasm()">Ocultar Estrutura</button>
+              </div>
+              <ul class="chiasm-lines" id="chiasm-lines">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </div>
+
+          <aside class="companion-margin-col" aria-label="Coluna de comentário marginal">
+            <div class="margin-note-card">
+              <span class="label-voice">Versículo ou Termo em Foco</span>
+              <h3 id="margin-focus-heading" style="margin-top: var(--space-xs);">Gênesis 1:1</h3>
+              <p class="original-term" id="margin-original-term">Bereshit bara Elohim</p>
+            </div>
+
+            <div class="margin-note-card">
+              <span class="label-voice">Nota Marginal · Companion Bible</span>
+              <p id="margin-bullinger-note" style="margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div class="margin-note-card">
+              <span class="label-voice">Diálogo Crítico · Cambridge Companion</span>
+              <p id="margin-cambridge-note" style="margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div class="margin-note-card">
+              <span class="label-voice">Síntese para Aula · Curso Gilead</span>
+              <p id="margin-gilead-question" class="muted-ink" style="font-style: italic; margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div style="margin-top: auto; padding-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyPassageToNotebook()">
+                <i data-lucide="pen-line" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Anotar esta passagem no Caderno
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION III: ALL 66 BOOKS OF THE BIBLE -->
+      <section id="secao-livros" class="reveal-section">
+        <div class="section-header">
+          <span class="label-voice">Parte III · Catálogo Canônico</span>
+          <h2>Todos os 66 Livros da Bíblia</h2>
+          <p class="section-subtitle">
+            Explore cada livro do Antigo e do Novo Testamento por divisão literária, quantidade de capítulos, estrutura segundo a <em>Companion Bible</em> e contexto histórico-teológico.
+          </p>
+        </div>
+
+        <!-- Canonical Proportional Bar -->
+        <div class="canon-chart-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="label-voice">Proporção do Cânon por Capítulos</span>
+              <h3 style="margin-top: var(--space-xs);">1.189 Capítulos distribuídos em 8 blocos canônicos</h3>
+            </div>
+            <span class="muted-ink" style="font-style: italic;">Clique em qualquer faixa para filtrar os livros</span>
+          </div>
+
+          <div class="canon-bar-track" id="canon-bar-track" role="group" aria-label="Distribuição de capítulos por divisão bíblica">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="canon-legend" id="canon-legend">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Filter Toolbar (visible labels above every input) -->
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="book-search" class="field-label">Buscar livro, tema ou sigla</label>
+            <input type="text" id="book-search" class="sonnet-input" placeholder="Ex.: Isaías, Apocalipse, aliança, Gn..." oninput="applyBookFilters()">
+          </div>
+
+          <div class="field-group">
+            <label for="filter-testament" class="field-label">Testamento</label>
+            <select id="filter-testament" class="sonnet-select" onchange="applyBookFilters()">
+              <option value="all">Todos (66 livros)</option>
+              <option value="AT">Antigo Testamento (39)</option>
+              <option value="NT">Novo Testamento (27)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-division" class="field-label">Divisão Canônica</label>
+            <select id="filter-division" class="sonnet-select" onchange="applyBookFilters()">
+              <option value="all">Todas as divisões</option>
+              <option value="Pentateuco">Pentateuco (5)</option>
+              <option value="Livros Históricos">Livros Históricos (12)</option>
+              <option value="Poéticos e Sapienciais">Poéticos e Sapienciais (5)</option>
+              <option value="Profetas Maiores">Profetas Maiores (5)</option>
+              <option value="Profetas Menores">Profetas Menores (12)</option>
+              <option value="Evangelhos e Atos">Evangelhos e Atos (5)</option>
+              <option value="Epístolas Paulinas">Epístolas Paulinas (13)</option>
+              <option value="Epístolas Gerais">Epístolas Gerais (8)</option>
+              <option value="Apocalipse">Apocalipse (1)</option>
+              <option value="Gerais e Apocalipse">Gerais &amp; Apocalipse (9)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sort-books" class="field-label">Ordenação</label>
+            <select id="sort-books" class="sonnet-select" onchange="applyBookFilters()">
+              <option value="canonical">Ordem Canônica (01–66)</option>
+              <option value="chapters-desc">Mais Capítulos</option>
+              <option value="alpha">Ordem Alfabética</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <button type="button" class="btn btn-secondary btn-sm btn-toggle" id="filter-studied-btn" aria-pressed="false" onclick="toggleStudiedFilter()">
+              Só Estudados
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Workspace: 66 Books Grid + Adjacent Detail Panel -->
+        <div class="books-workspace">
+          <div>
+            <div class="books-status-row">
+              <span class="label-voice" id="books-count-label">Exibindo 66 de 66 livros · 1.189 capítulos</span>
+              <button type="button" class="nav-link" onclick="resetBookFilters()">Limpar filtros</button>
+            </div>
+            <div class="books-grid" id="books-grid" role="list">
+              <!-- Populated by JS -->
+            </div>
+            <div class="empty-state" id="books-empty-state" hidden>
+              <p>Nenhum livro corresponde aos filtros selecionados.</p>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetBookFilters()">Mostrar todos os 66 livros</button>
+            </div>
+          </div>
+
+          <aside class="book-detail-panel" id="book-detail-panel" aria-live="polite" aria-label="Ficha detalhada do livro selecionado">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION IV: GILEAD STUDY NOTEBOOK -->
+      <section id="secao-caderno" class="reveal-section">
+        <div class="section-header">
+          <span class="label-voice">Parte IV · Registro do Aluno</span>
+          <h2>Caderno de Estudos — Curso Gilead</h2>
+          <p class="section-subtitle">
+            Registre observações exegéticas sobre passagens e livros. Suas anotações e o progresso nos 66 livros ficam salvos na sua sessão do Notebook.
+          </p>
+        </div>
+
+        <div class="notebook-panel">
+          <div class="notebook-grid">
+            <div>
+              <div class="field-group" style="margin-bottom: var(--space-md);">
+                <label for="note-reference-input" class="field-label">Referência bíblica ou tópico da aula</label>
+                <input type="text" id="note-reference-input" class="sonnet-input" placeholder="Ex.: Gênesis 1:1 — Estrutura Toledoth">
+              </div>
+
+              <div class="field-group" style="margin-bottom: var(--space-md);">
+                <label for="note-body-input" class="field-label">Anotação exegética ou síntese estrutural</label>
+                <textarea id="note-body-input" class="sonnet-textarea" rows="4" placeholder="Escreva sua observação sobre figuras de linguagem, contexto histórico ou aplicação..."></textarea>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+                <button type="button" class="btn btn-primary" onclick="saveStudyNote()">
+                  <i data-lucide="bookmark-plus" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Salvar Anotação
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="exportGileadNotes()">
+                  <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Exportar Caderno (.txt)
+                </button>
+                <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetNotebook(this)">
+                  Limpar Progresso
+                </button>
+              </div>
+              <p class="inline-feedback" id="notebook-feedback" style="margin-top: var(--space-sm);"></p>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom: var(--gilt-rule-soft); padding-bottom: var(--space-xs); margin-bottom: var(--space-sm);">
+                <span class="label-voice">Anotações Salvas</span>
+                <span class="muted-ink" id="notes-count-badge" style="font-size:0.9rem;">0 registros</span>
+              </div>
+              <div class="notes-list" id="notes-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <p style="font-family: var(--font-headline); font-style: italic; font-size: 1.25rem; color: var(--on-surface); margin-bottom: var(--space-xs);">
+          Curso Gilead · Formação Bíblica, Teológica e Hermenêutica
+        </p>
+        <p class="measure" style="text-align: center;">
+          Fontes de referência: <em>The Companion Bible</em> (org. Ethelbert William Bullinger, 1909–1922 — estrutura canônica, notas marginais e sistema de apêndices) e <em>The Cambridge Companion to Biblical Interpretation</em> (org. John Barton, Cambridge University Press, 1998 — ensaios de John Barton, Iain Provan, James C. VanderKam, Ann Loades, John Ashton, James Dunn e colaboradores).
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: HERMENEUTICAL LENSES (Cambridge Companion + Bullinger)
+    // =========================================================================
+    const HERMENEUTICAL_LENSES = [
+      {
+        id: `bullinger`,
+        title: `Análise Estrutural & Quiástica`,
+        tag: `Companion Bible · E. W. Bullinger`,
+        author: `E. W. Bullinger (1909–1922)`,
+        principle: `O texto bíblico possui arquitetura literária intencional: correspondências simétricas (A–B–C–B'–A'), repetições alternadas e marcadores lexicais que revelam o centro teológico de cada unidade.`,
+        question: `Como os membros paralelos e os termos hebraicos ou gregos estruturam o argumento sem acréscimos externos?`,
+        gileadNote: `Na Companion Bible, a coluna marginal funciona como mapa anatômico: identifica figuras de linguagem (metáfora, hipérbole, polissíndeto), distingue títulos divinos e remete aos 198 apêndices.`,
+        example: `Em Gênesis, a narrativa inteira organiza-se em torno de 11 fórmulas "Estas são as gerações de" (Toledoth); nos Salmos, os 5 livros espelham o Pentateuco.`
+      },
+      {
+        id: `historical-critical`,
+        title: `Método Histórico-Crítico`,
+        tag: `Crítica Acadêmica · John Barton`,
+        author: `John Barton (Cambridge Companion, cap. 1)`,
+        principle: `Investiga o texto em seu contexto histórico original, discernindo fontes anteriores, camadas redacionais, gêneros literários e o horizonte da comunidade que o produziu.`,
+        question: `Que situação histórica, crise política ou tradição oral deu origem a este escrito e como ele foi editado ao longo do tempo?`,
+        gileadNote: `Embora Barton observe o debate contemporâneo com abordagens centradas apenas no texto final (text-immanent), o método histórico-crítico permanece indispensável para evitar anacronismos na exegese.`,
+        example: `A análise da escola deuteronômica — de Deuteronômio aos Profetas Anteriores e à edição de Jeremias após a queda de Jerusalém.`
+      },
+      {
+        id: `earliest-jewish`,
+        title: `Exegese Judaica Inicial & Pesher`,
+        tag: `Origens Interpretativas · Tenakh & Qumran`,
+        author: `Tradição Judaica Antiga (Cambridge Companion)`,
+        principle: `A interpretação nasce dentro da própria Escritura: textos posteriores retomam e reinterpretam oráculos anteriores, culminando na leitura pública explicada da Torá e no método pesher de Qumran.`,
+        question: `Como a comunidade antiga atualizou a palavra profética de ontem para orientar a fidelidade no presente?`,
+        gileadNote: `Neemias 8:8 registra a exposição pública da Torá com tradução e esclarecimento de sentido. A Septuaginta, Fílon, Josefo e os rolos da Judeia dão continuidade a essa tradição viva.`,
+        example: `No Florilégio de Qumran (4Q174) e nos pesharim, profecias antigas são aplicadas diretamente aos acontecimentos finais da comunidade.`
+      },
+      {
+        id: `poetry`,
+        title: `Poesia Hebraica & Paralelismo`,
+        tag: `Livros Poéticos · Intensificação`,
+        author: `Análise Poética (Cambridge Companion)`,
+        principle: `O paralelismo bíblico não é repetição inerte de sinônimos e antônimos: a segunda linha avança, intensifica, especifica ou leva a imagem poética a um clímax dramático.`,
+        question: `Que movimento de sentido e som ocorre entre o primeiro e o segundo hemistíquio de cada verso?`,
+        gileadNote: `Nos livros poéticos (Salmos, Jó, Provérbios, Cantares), perceber essa progressão evita reduzir a poesia hebraica a meros refrões repetitivos.`,
+        example: `Em Jó, a intensificação do verso paralelístico pressiona o diálogo até um clímax insuportável antes da teofania; em Cantares, tece a narrativa do desejo e da espera.`
+      },
+      {
+        id: `historical-books`,
+        title: `Historiografia & Teologia da História`,
+        tag: `Livros Históricos · Iain Provan`,
+        author: `Iain Provan (Cambridge Companion, cap. 13)`,
+        principle: `De Josué a Ester, os livros contam a trajetória de Israel desde a entrada em Canaã até o período persa, combinando memória histórica e interpretação teológica da aliança.`,
+        question: `Em que sentido essas narrativas são "históricas" e qual é a responsabilidade teológica do intérprete diante delas?`,
+        gileadNote: `Provan destaca o intenso debate atual entre leituras que tratam tais livros como construções ideológicas tardias (período persa ou helenístico) e leituras que reconhecem testemunhos históricos com propósito kerygmático.`,
+        example: `O contraste entre a história deuteronomista (Samuel–Reis) e a releitura sacerdotal e cultual pós-exílica (1–2 Crônicas).`
+      },
+      {
+        id: `apocalyptic`,
+        title: `Profecia & Literatura Apocalíptica`,
+        tag: `Daniel & Apocalipse · James C. VanderKam`,
+        author: `James C. VanderKam (Cambridge Companion, cap. 20)`,
+        principle: `Os escritos apocalípticos (Daniel 2, 7–12; Apocalipse; seções de Isaías 24–27; Zacarias 1–8; Marcos 13) são revelações divinas mediadas por anjos ou visões sobre o destino cósmico e escatológico.`,
+        question: `Como a sabedoria mântica e a profecia convergem na simbolização do juízo divino e da esperança além da crise presente?`,
+        gileadNote: `VanderKam mostra que a separação rígida entre profetas e videntes apocalípticos é moderna; textos antigos (como 1 Enoque, 4 Esdras e Qumran) tratam Daniel como profeta.`,
+        example: `A visão do "Filho do Homem" em Daniel 7 e sua recepção nos Evangelhos Sinóticos e no Apocalipse de João.`
+      },
+      {
+        id: `feminist`,
+        title: `Interpretação Feminista & Símbolo`,
+        tag: `Hermenêutica Crítica · Ann Loades`,
+        author: `Ann Loades (Cambridge Companion, cap. 6)`,
+        principle: `Examina o simbolismo de gênero e o lugar das mulheres nas narrativas bíblicas, perguntando como o texto pode mediar a humanidade plena em comunidades de fé e leitura.`,
+        question: `Onde o texto e suas interpretações históricas silenciaram vozes femininas, e que recursos libertadores permanecem nele?`,
+        gileadNote: `Loades dialoga criticamente com a provocação de Mary Daly sobre uma "Bíblia despatriarcalizada", defendendo o uso conjunto da razão, imaginação e pesquisa histórica.`,
+        example: `As matriarcas de Gênesis, o protagonismo de Rute e Ester, e o diálogo teológico de Jesus com a mulher samaritana em João 4.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: HIGHLIGHTED PASSAGES WITH DUAL COMMENTARY
+    // =========================================================================
+    const PASSAGES = [
+      {
+        id: `gn1`,
+        ref: `Gênesis 1:1–5`,
+        division: `Pentateuco`,
+        theme: `Criação & Nomes Divinos`,
+        chiasm: [
+          `A · Princípio absoluto da criação dos céus e da terra (v. 1)`,
+          `B · Estado caótico e trevas sobre o abismo — tohu wa-bohu (v. 2a)`,
+          `C · O Espírito de Deus (Ruach Elohim) paira sobre as águas (v. 2b)`,
+          `B' · Deus pronuncia a Palavra criadora: "Haja luz" (v. 3)`,
+          `A' · Separação entre luz e trevas: o primeiro dia completo (v. 4–5)`
+        ],
+        verses: [
+          {
+            num: `1`,
+            html: `No <button type="button" class="gloss-chip" onclick="selectVerse('gn1', 0)">princípio</button> criou <button type="button" class="gloss-chip" onclick="selectVerse('gn1', 0)">Deus</button> os céus e a terra.`,
+            focus: `Gênesis 1:1 — O Ato Inaugural`,
+            original: `בְּרֵאשִׁית בָּרָא אֱלֹהִים (Bereshit bara Elohim)`,
+            bullinger: `A Companion Bible enfatiza que "bara" (criar a partir do nada, exclusivo da ação divina) difere de "asah" (formar/fazer com matéria existente). O título "Elohim" — substantivo plural com verbo no singular — destaca Deus como o Criador todo-poderoso em relação ao universo físico, antes da introdução do nome pactual YHWH (Senhor) no capítulo 2.`,
+            cambridge: `Na tradição histórico-literária, Gênesis 1:1–2:3 é reconhecido como prólogo litúrgico de estilo sacerdotal estruturado em sete dias simétricos (três dias de separação de domínios seguidos por três dias de preenchimento). A análise comparativa semítica mostra como o texto responde às cosmogonias do Antigo Oriente Próximo sem divinizar o sol, a lua ou o mar.`,
+            gilead: `Como a transição do título Elohim (cap. 1) para YHWH Elohim (cap. 2) orienta a leitura da relação entre Criação universal e Aliança pessoal?`
+          },
+          {
+            num: `2`,
+            html: `E a terra era <button type="button" class="gloss-chip" onclick="selectVerse('gn1', 1)">sem forma e vazia</button>; e havia trevas sobre a face do abismo; e o <button type="button" class="gloss-chip" onclick="selectVerse('gn1', 1)">Espírito de Deus</button> se movia sobre a face das águas.`,
+            focus: `Gênesis 1:2 — Tohu wa-Bohu e Ruach Elohim`,
+            original: `תֹהוּ וָבֹהוּ · רוּחַ אֱלֹהִים (Tohu wa-bohu · Ruach Elohim)`,
+            bullinger: `Bullinger dedica nota marginal e o Apêndice 146 à expressão "tohu wa-bohu" ("sem forma e vazia" / desolação). Observa ainda que o verbo traduzido por "se movia" (merahefet) significa literalmente "pairar" ou "incubar" como ave sobre o ninho (cf. Dt 32:11), preparando a restauração da ordem.`,
+            cambridge: `A linguística histórica comparada (estudada em dicionários como o HAL e no diálogo com textos ugaríticos e acadianos) ilumina termos como "tehom" (abismo), mostrando que o texto bíblico desmitologiza o oceano primordial: as águas não são uma divindade rival, mas matéria submetida ao sopro (ruach) criador de Deus.`,
+            gilead: `Observe a força poética da aliteração hebraica "tohu wa-bohu" e o contraste imediato com a presença vivificadora de "Ruach Elohim".`
+          },
+          {
+            num: `3–5`,
+            html: `E <button type="button" class="gloss-chip" onclick="selectVerse('gn1', 2)">disse Deus</button>: Haja luz. E houve luz. E viu Deus que era boa a luz; e fez Deus separação entre a luz e as trevas. E Deus chamou à luz Dia; e às trevas chamou Noite. E foi a tarde e a manhã, o dia primeiro.`,
+            focus: `Gênesis 1:3–5 — A Palavra e a Separação`,
+            original: `וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר (Wayyomer Elohim: Yehi or)`,
+            bullinger: `A Companion Bible assinala a figura de linguagem "antropopatia" em "disse Deus" e "viu Deus": Deus se comunica em categorias compreensíveis ao ser humano. Destaca também o uso da fórmula "tarde e manhã" (erev wa-boqer) como unidade de medida cronológica que estrutura todo o capítulo.`,
+            cambridge: `A criação pela palavra falada — sem luta teogônica — antecipa a teologia do Logos no prólogo de João 1:1–5. O verbo "separar" (badal) estabelece a gramática sacerdotal da ordem: discernir luz/trevas, águas/terra e, mais tarde no Levítico, santo/profano.`,
+            gilead: `Por que "separação" (v. 4) é o primeiro ato organizador após o surgimento da luz? Compare com a função litúrgica de Levítico 10:10.`
+          }
+        ]
+      },
+      {
+        id: `ne8`,
+        ref: `Neemias 8:1–8`,
+        division: `Livros Históricos`,
+        theme: `Origem da Exegese`,
+        chiasm: [
+          `A · Todo o povo reúne-se como um só homem diante da Porta das Águas (v. 1)`,
+          `B · Esdras, o escriba, traz o Livro da Lei de Moisés e sobe ao púlpito de madeira (v. 2–4)`,
+          `C · Abertura do livro, bênção ao Senhor e resposta do povo: "Amém! Amém!" (v. 5–6)`,
+          `B' · Os levitas auxiliam o povo no lugar onde estava (v. 7)`,
+          `A' · Leitura distinta da Lei com explicação do sentido para compreensão plena (v. 8)`
+        ],
+        verses: [
+          {
+            num: `1–3`,
+            html: `Todo o povo se ajuntou como um só homem na praça diante da Porta das Águas; e disseram a <button type="button" class="gloss-chip" onclick="selectVerse('ne8', 0)">Esdras, o escriba</button>, que trouxesse o livro da Lei de Moisés... E leu nele desde a alva até ao meio-dia.`,
+            focus: `Neemias 8:1–3 — A Assembleia Pós-Exílica`,
+            original: `עֶזְרָא הַסֹּפֵר (Ezra ha-Sofer)`,
+            bullinger: `A Companion Bible nota a unidade cronológica do sétimo mês (Tishri) e o significado do título "escriba" (sofer): não apenas copista, mas guardião e intérprete instruído das Escrituras. O texto destaca que homens, mulheres e todos os capazes de entender participam igualmente da escuta.`,
+            cambridge: `Iain Provan ressalta que Esdras–Neemias retrata a reconstrução da identidade de Judá no período persa não mais em torno de um rei davídico, mas em torno do texto escrito e da comunidade reunida ao redor da Torá.`,
+            gilead: `Como o "púlpito de madeira" (v. 4) e a escuta coletiva inauguram o modelo de liturgia centrada na leitura e exposição bíblica?`
+          },
+          {
+            num: `8`,
+            html: `E leram no livro, na Lei de Deus, <button type="button" class="gloss-chip" onclick="selectVerse('ne8', 1)">distintamente</button>; e declaravam o <button type="button" class="gloss-chip" onclick="selectVerse('ne8', 1)">sentido</button>, de maneira que entendessem a leitura.`,
+            focus: `Neemias 8:8 — O Nascimento da Exegese Pública`,
+            original: `מְפֹרָשׁ וְשׂוֹם שֶׂכֶל (Meforash we-som sekhel)`,
+            bullinger: `Na nota marginal, Bullinger analisa a expressão "distintamente" (meforash — traduzindo do hebraico clássico para o aramaico falado após o exílio, ou expondo frase a frase) e "declaravam o sentido" (som sekhel — dando discernimento e aplicação clara).`,
+            cambridge: `O Cambridge Companion cita explicitamente Neemias 8:8 como um marco documentado da mais antiga exegese judaica da Bíblia Hebraica: o momento em que o texto antigo exige mediação interpretativa (precursora dos Targumim, da Septuaginta e do método pesher) para continuar falando ao presente.`,
+            gilead: `Toda boa pregação e aula no Curso Gilead herda este binômio de Neemias 8:8: ler com fidelidade (meforash) e tornar inteligível (som sekhel).`
+          }
+        ]
+      },
+      {
+        id: `sl23`,
+        ref: `Salmos 23:1–6`,
+        division: `Poéticos e Sapienciais`,
+        theme: `Paralelismo & Metáfora`,
+        chiasm: [
+          `A · O Senhor é o Pastor — provisão e descanso junto a águas tranquilas (v. 1–2)`,
+          `B · Guia pelas veredas da justiça por amor do seu Nome (v. 3)`,
+          `C · Centro: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo" (v. 4)`,
+          `B' · O Anfitrião prepara mesa diante dos adversários e unge a cabeça com óleo (v. 5)`,
+          `A' · Bondade e misericórdia acompanham até a morada eterna na Casa do Senhor (v. 6)`
+        ],
+        verses: [
+          {
+            num: `1–3`,
+            html: `O Senhor é o meu <button type="button" class="gloss-chip" onclick="selectVerse('sl23', 0)">pastor</button>; nada me faltará. Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas. Refrigera a minha alma; guia-me pelas veredas da justiça, por amor do seu nome.`,
+            focus: `Salmos 23:1–3 — Metáfora Pastoral em Progressão`,
+            original: `יְהוָה רֹעִי לֹא אֶחְסָר (YHWH ro'i, lo ehsar)`,
+            bullinger: `Bullinger aponta a figura de linguagem "hipocatástase" (identificação implícita) e "metáfora continuada", observando o uso do nome pactual YHWH (Senhor) e a conexão com a trilogia messiânica dos Salmos 22 (o Bom Pastor que morre), 23 (o Grande Pastor que ressuscita e conduz) e 24 (o Sumo Pastor que reina).`,
+            cambridge: `Conforme destaca o estudo sobre os livros poéticos no Cambridge Companion, o paralelismo aqui nunca é redundante: "verdes pastos" evolui para "águas de descanso", que se interiorizam em "refrigera a alma" e avançam eticamente para "veredas da justiça".`,
+            gilead: `Note como a mudança de terceira pessoa ("ele me guia", v. 1–3) para segunda pessoa ("tu estás comigo", v. 4) marca o centro emocional do salmo.`
+          },
+          {
+            num: `4–6`,
+            html: `Ainda que eu andasse pelo <button type="button" class="gloss-chip" onclick="selectVerse('sl23', 1)">vale da sombra da morte</button>, não temeria mal algum, porque tu estás comigo... Preparas uma <button type="button" class="gloss-chip" onclick="selectVerse('sl23', 1)">mesa</button> perante mim na presença dos meus inimigos.`,
+            focus: `Salmos 23:4–6 — Do Vale Escuro ao Banquete`,
+            original: `גֵּיא צַלְמָוֶת (Ge tsalmawet)`,
+            bullinger: `A Companion Bible analisa o termo composto "tsalmawet" ("sombra da morte" ou "trevas profundas"), contrastando a vara (defesa contra predadores) e o cajado (amparo ao rebanho). Nos versos 5–6, a metáfora muda do Pastor no campo para o Anfitrião real no santuário.`,
+            cambridge: `A transição abrupta de imagens (de ovelha conduzida para hóspede ungido em banquete) exemplifica a liberdade lírica da poesia hebraica, onde o sentido avança por ecos temáticos (proteção, honra e comunhão no templo).`,
+            gilead: `Qual o efeito teológico de situar o versículo "tu estás comigo" exatamente no ponto central da estrutura quiástica do salmo?`
+          }
+        ]
+      },
+      {
+        id: `dn7`,
+        ref: `Daniel 7:9–14`,
+        division: `Profetas Maiores`,
+        theme: `Visão Apocalíptica`,
+        chiasm: [
+          `A · Tronos colocados e o Ancião de Dias assenta-se em vestes brancas (v. 9)`,
+          `B · Rio de fogo, miríades de assistentes e abertura dos livros do juízo (v. 10)`,
+          `C · Julgamento e destruição do quarto animal arrogante (v. 11–12)`,
+          `B' · Visão noturna: vem com as nuvens do céu um como o Filho do Homem (v. 13)`,
+          `A' · É-lhe dado domínio eterno e reino indestrutível sobre todos os povos (v. 14)`
+        ],
+        verses: [
+          {
+            num: `9–10`,
+            html: `Eu continuei olhando, até que foram postos uns tronos, e um <button type="button" class="gloss-chip" onclick="selectVerse('dn7', 0)">Ancião de Dias</button> se assentou... Um rio de fogo manava e saía de diante dele; milhares de milhares o serviam, e milhões de milhões estavam diante dele; assentou-se o juízo, e abriram-se os livros.`,
+            focus: `Daniel 7:9–10 — O Tribunal Celestial em Aramaico`,
+            original: `עַתִּיק יוֹמִין (Attiq Yomin — aramaico bíblico)`,
+            bullinger: `A Companion Bible ressalta que os capítulos 2 a 7 de Daniel foram redigidos em aramaico (a língua dos impérios gentios), formando um grande quiasmo histórico sobre os quatro reinos mundiais e o quinto reino eterno de Deus. O texto poético dos versos 9–10 descreve o juízo celeste que antecede a soberania messiânica.`,
+            cambridge: `James C. VanderKam analisa Daniel 7–12 como o paradigma canônico da literatura apocalíptica no Antigo Testamento: uma revelação noturna mediada por símbolos cósmicos que revela o desfecho escatológico da história em meio à opressão imperial.`,
+            gilead: `Por que na Bíblia Hebraica Daniel figura nos Escritos (Ketuvim), enquanto na Septuaginta e nas Bíblias cristãs — bem como em 4Q174 de Qumran — ele é contado entre os Profetas?`
+          },
+          {
+            num: `13–14`,
+            html: `Eu estava olhando nas minhas visões da noite, e eis que vinha nas nuvens do céu um como o <button type="button" class="gloss-chip" onclick="selectVerse('dn7', 1)">Filho do Homem</button>; e dirigiu-se ao Ancião de Dias... E foi-lhe dado o domínio, e a honra, e o reino.`,
+            focus: `Daniel 7:13–14 — O Filho do Homem e o Reino Eterno`,
+            original: `כְּבַר אֱנָשׁ (Ke-var enash)`,
+            bullinger: `Bullinger aponta a conexão direta entre "um como o Filho do Homem" que vem "com as nuvens do céu" e as citações explícitas de Jesus diante do Sinédrio (Mt 26:64; Mc 14:62), bem como Apocalipse 1:7 e 1:13.`,
+            cambridge: `VanderKam mostra como a tradição apocalíptica judaica posterior (como as Parábolas de 1 Enoque e 4 Esdras) e os autores do Novo Testamento convergiram na leitura dessa figura celestial como agente do juízo e da restauração divina.`,
+            gilead: `Compare a humanidade do "Filho do Homem" (v. 13) com a bestialidade dos quatro animais imperiais (v. 3–8): que teologia política emerge desse contraste?`
+          }
+        ]
+      },
+      {
+        id: `jo4`,
+        ref: `João 4:7–26`,
+        division: `Evangelhos e Atos`,
+        theme: `Narrativa & Redação`,
+        chiasm: [
+          `A · Pedido de água junto ao poço de Jacó e barreira judaico-samaritana (v. 7–9)`,
+          `B · Oferta da "água viva" superior ao poço patriarcal (v. 10–15)`,
+          `C · Transição abrupta: "Vai, chama o teu marido" — revelação profética (v. 16–19)`,
+          `B' · Controvérsia sobre o monte da adoração: "em espírito e em verdade" (v. 20–24)`,
+          `A' · Confissão messiânica explícita: "Eu o sou, eu que falo contigo" (v. 25–26)`
+        ],
+        verses: [
+          {
+            num: `10–15`,
+            html: `Se tu conheceras o dom de Deus, e quem é o que te diz: Dá-me de beber, tu lhe pedirias, e ele te daria <button type="button" class="gloss-chip" onclick="selectVerse('jo4', 0)">água viva</button>... Mas a água que eu lhe der se fará nele uma fonte de água que salte para a vida eterna.`,
+            focus: `João 4:10–15 — Duplo Sentido e Ironia Joanina`,
+            original: `ὕδωρ ζῶν (Hydor zon — água corrente / água vivificadora)`,
+            bullinger: `A Companion Bible observa o recurso característico do Quarto Evangelho: a ambiguidade intencional ("água viva" significa tanto água corrente de nascente quanto o Espírito vivificante, cf. Jo 7:38–39). A samaritana entende o plano físico, permitindo a elevação gradual ao plano espiritual.`,
+            cambridge: `No Cambridge Companion, John Ashton examina as múltiplas abordagens a João 4: desde leituras psicológicas profundas (como Roustang e Drewermann, que veem no diálogo um processo gradual de despertar da fé) até análises de teoria dos atos de fala (J. E. Botha).`,
+            gilead: `Como a mulher samaritana passa da ironia ("És tu maior do que o nosso pai Jacó?") à abertura para uma fé que ultrapassa fronteiras étnicas?`
+          },
+          {
+            num: `16–24`,
+            html: `Disse-lhe Jesus: <button type="button" class="gloss-chip" onclick="selectVerse('jo4', 1)">Vai, chama o teu marido</button>, e vem cá... Mas a hora vem, e agora é, em que os verdadeiros adoradores adorarão o Pai em <button type="button" class="gloss-chip" onclick="selectVerse('jo4', 1)">espírito e em verdade</button>.`,
+            focus: `João 4:16–24 — A Transição Abrupta (Sincronia vs. Diacronia)`,
+            original: `ἐν πνεύματι καὶ ἀληθείᾳ (En pneumati kai aletheia)`,
+            bullinger: `Bullinger lê o v. 16 como demonstração imediata da onisciência messiânica de Jesus ("não tenho marido" / "tiveste cinco maridos"), preparando o reconhecimento "Vejo que és profeta" (v. 19) e a revelação do culto universal em espírito e verdade.`,
+            cambridge: `John Ashton usa exatamente João 4:16 para ilustrar o valor da abordagem diacrônica: a mudança súbita de assunto ("Vai, chama o teu marido" em resposta a um pedido por água) levou comentadores como Jürgen Becker a propor que na fonte original o v. 16 seguia o v. 9, enquanto leitores sincrônicos (Dorothy Lee, Boers, Botha) defendem uma estratégia retórica deliberada na redação final.`,
+            gilead: `Excelente exercício para o Curso Gilead: confrontar a explicação redacional (diacrônica) com a coesão dramática do texto final (sincrônica).`
+          }
+        ]
+      },
+      {
+        id: `mc15-lc23`,
+        ref: `Marcos 15:39 & Lucas 23:44–47`,
+        division: `Evangelhos e Atos`,
+        theme: `Comparação Sinótica`,
+        chiasm: [
+          `Marcos 15:39 · O centurião observa como Jesus expira: "Verdadeiramente este homem era o Filho de Deus"`,
+          `Mateus 27:51–54 · Sinais apocalípticos (véu rasgado, terremoto, túmulos abertos) levam a guarda ao temor`,
+          `Lucas 23:34–47 · Diálogo com o malfeitor arrependido, morte serena e clamor: "Este homem era justo"`
+        ],
+        verses: [
+          {
+            num: `Mc 15:39`,
+            html: `E o <button type="button" class="gloss-chip" onclick="selectVerse('mc15-lc23', 0)">centurião</button>, que estava defronte dele, vendo que assim clamando expirara, disse: <button type="button" class="gloss-chip" onclick="selectVerse('mc15-lc23', 0)">Verdadeiramente este homem era o Filho de Deus</button>.`,
+            focus: `Marcos 15:39 — A Confissão de um Estrangeiro`,
+            original: `Ἀληθῶς οὗτος ὁ ἄνθρωπος υἱὸς θεοῦ ἦν`,
+            bullinger: `A Companion Bible compara cuidadosamente as ocorrências paralelas da confissão nos três Evangelhos Sinóticos, assinalando a ausência do artigo definido antes de "Filho de Deus" no grego de Marcos e mostrando como a voz de um oficial romano sela o reconhecimento gentio do Messias crucificado.`,
+            cambridge: `Conforme analisado no Cambridge Companion, Marcos mantém uma ambiguidade trágica: o que o sumo sacerdote chamou de blasfêmia torna-se confissão de fé na boca de um pagão diante da morte solitária de Jesus.`,
+            gilead: `Por que Marcos coloca a confissão cristológica central do seu Evangelho nos lábios de um soldado romano e não de um discípulo?`
+          },
+          {
+            num: `Lc 23:46–47`,
+            html: `E, clamando Jesus com grande voz, disse: Pai, nas tuas mãos entrego o meu espírito. E, havendo dito isto, expirou. E o centurião, vendo o que tinha acontecido, deu glória a Deus, dizendo: <button type="button" class="gloss-chip" onclick="selectVerse('mc15-lc23', 1)">Na verdade, este homem era justo</button>.`,
+            focus: `Lucas 23:46–47 — O Mártir Exemplar e Inocente`,
+            original: `Ὄντως ὁ ἄνθρωπος οὗτος δίκαιος ἦν (Dikaios — justo)`,
+            bullinger: `Bullinger anota a citação do Salmo 31:5 ("Nas tuas mãos entrego o meu espírito") nos lábios de Jesus e sublinha a diferença de ênfase de cada evangelista: Mateus apresenta o Rei; Marcos, o Servo sofredor; Lucas, o Homem perfeito e justo; João, o Filho eterno.`,
+            cambridge: `O Cambridge Companion compara as três redações da Paixão: enquanto Mateus acrescenta sinais cósmicos de juízo (como no nascimento em Mt 2:1–2), Lucas retrata Jesus como mártir sereno, cercado por multidões solidárias que se lamentam e proclamado "justo" (dikaios) pelo centurião.`,
+            gilead: `Comparar sinoticamente Marcos, Mateus e Lucas ensina a respeitar a voz teológica própria de cada Evangelho sem diluir suas nuances.`
+          }
+        ]
+      },
+      {
+        id: `rm3-fp2`,
+        ref: `Romanos 3:21–26 & Filipenses 2:5–11`,
+        division: `Epístolas Paulinas`,
+        theme: `Teologia & Hino Cristológico`,
+        chiasm: [
+          `A · Agora se manifestou a justiça de Deus sem a lei, testemunhada pela Lei e pelos Profetas (Rm 3:21)`,
+          `B · Todos pecaram e são justificados gratuitamente pela redenção em Cristo Jesus (Rm 3:23–24)`,
+          `C · Cristo como propiciação (hilasterion) no seu sangue mediante a fé (Rm 3:25)`,
+          `B' · Hino Carmen Christi: esvaziamento (kenosis) até a morte de cruz (Fp 2:6–8)`,
+          `A' · Exaltação suprema e confissão universal: "Jesus Cristo é o Senhor" (Fp 2:9–11)`
+        ],
+        verses: [
+          {
+            num: `Rm 3:21–25`,
+            html: `Mas agora se manifestou sem a lei a <button type="button" class="gloss-chip" onclick="selectVerse('rm3-fp2', 0)">justiça de Deus</button>... Sendo justificados gratuitamente pela sua graça, pela <button type="button" class="gloss-chip" onclick="selectVerse('rm3-fp2', 0)">redenção</button> que há em Cristo Jesus, ao qual Deus propôs para propiciação pela fé no seu sangue.`,
+            focus: `Romanos 3:21–25 — Justiça de Deus e Redenção`,
+            original: `δικαιοσύνη θεοῦ · ἱλαστήριον (Dikaiosyne theou · Hilasterion)`,
+            bullinger: `A Companion Bible distingue meticulosamente os termos forenses e cultuais da passagem: "apolutrosis" (redenção por pagamento de resgate) e "hilasterion" (propiciatório — o termo usado na Septuaginta para a tampa da Arca da Aliança em Êxodo 25:17).`,
+            cambridge: `James Dunn e E. P. Sanders (citados no Cambridge Companion) enfatizam como Paulo reformula o evangelho de um Messias judeu para incluir os gentios: a "justiça de Deus" é ao mesmo tempo fidelidade pactual de Deus a Israel e ação salvífica graciosa aberta a todo o que crê.`,
+            gilead: `De que maneira o vocabulário do templo ("propiciação") e do tribunal ("justificação") convergem em Romanos 3?`
+          },
+          {
+            num: `Fp 2:6–11`,
+            html: `Que, sendo em forma de Deus, não teve por usurpação ser igual a Deus, mas <button type="button" class="gloss-chip" onclick="selectVerse('rm3-fp2', 1)">esvaziou-se a si mesmo</button>, tomando a forma de servo... Pelo que também Deus o exaltou soberanamente, e lhe deu um nome que é sobre todo o nome.`,
+            focus: `Filipenses 2:6–11 — Carmen Christi (Hino Litúrgico Primitivo)`,
+            original: `ἑαυτὸν ἐκένωσεν (Heauton ekenosen — esvaziou-se)`,
+            bullinger: `Bullinger apresenta a disposição estrófica dos versículos 6–11, contrastando a pré-existência divina ("en morphe theou"), a humilhação voluntária ("morphe doulou", até a morte de cruz) e a citação de Isaías 45:23 aplicada a Cristo ("todo joelho se dobrará").`,
+            cambridge: `R. P. Martin (referenciado no Cambridge Companion) consolidou o estudo do "Carmen Christi" como hino cristológico usado na adoração cristã primitiva antes mesmo da redação da carta aos Filipenses, revelando a alta cristologia da primeira geração apostólica.`,
+            gilead: `Em Filipenses 2, a teologia mais elevada sobre a divindade e humilhação de Cristo serve diretamente a um apelo ético cotidiano: unidade e humildade na igreja.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: ALL 66 BOOKS OF THE BIBLE (Complete Portuguese Canon)
+    // =========================================================================
+    const BOOKS = [
+      // PENTATEUCO (5)
+      { num: 1, name: `Gênesis`, abbr: `Gn`, testament: `AT`, division: `Pentateuco`, chapters: 50, genre: `Narrativa Teológica & Origens`, structure: `Prólogo da Criação (1:1–2:3) + 11 séries "Toledoth" (gerações) estruturando de Adão a José.`, theme: `Origens do cosmos, entrada do pecado, eleição da família patriarcal e promessa de bênção às nações.`, keyVerse: `No princípio criou Deus os céus e a terra. (Gn 1:1)`, note: `A Companion Bible ressalta o uso intencional dos nomes Elohim (Criador) e YHWH (Deus da Aliança) e a simetria das 11 gerações.` },
+      { num: 2, name: `Êxodo`, abbr: `Êx`, testament: `AT`, division: `Pentateuco`, chapters: 40, genre: `Narrativa Épica, Lei & Liturgia`, structure: `Libertação do Egito (1–18), Aliança no Sinai e Decálogo (19–24), Projeto e Construção do Tabernáculo (25–40).`, theme: `Redenção da escravidão, revelação do nome YHWH e habitação de Deus no meio do povo.`, keyVerse: `Eu sou o Senhor teu Deus, que te tirei da terra do Egito, da casa da servidão. (Êx 20:2)`, note: `Bullinger aponta a correspondência exata entre as instruções do Tabernáculo (25–31) e sua execução (35–40).` },
+      { num: 3, name: `Levítico`, abbr: `Lv`, testament: `AT`, division: `Pentateuco`, chapters: 27, genre: `Legislação Sacerdotal & Santidade`, structure: `Sistema de sacrifícios (1–7), consagração sacerdotal (8–10), pureza ritual (11–15), Dia da Expiação (16), Código de Santidade (17–27).`, theme: `Santidade ética e cultual como caminho para um povo impuro habitar diante de um Deus santo.`, keyVerse: `Santos sereis, porque eu, o Senhor vosso Deus, sou santo. (Lv 19:2)`, note: `O capítulo 16 (Yom Kippur) ocupa o centro estrutural e teológico de todo o livro.` },
+      { num: 4, name: `Números`, abbr: `Nm`, testament: `AT`, division: `Pentateuco`, chapters: 36, genre: `Crônica do Deserto & Censos`, structure: `Preparativos no Sinai (1–10), marcha e rebelião de Cades-Barneia (11–21), oráculos de Balaão e preparação da nova geração em Moabe (22–36).`, theme: `Fidelidade de Deus apesar da incredulidade no deserto e transição de gerações rumo a Canaã.`, keyVerse: `O Senhor te abençoe e te guarde; o Senhor faça resplandecer o seu rosto sobre ti. (Nm 6:24–25)`, note: `Em hebraico chama-se "Bamidbar" ("No deserto"); os dois censos (caps. 1 e 26) emolduram a troca geracional.` },
+      { num: 5, name: `Deuteronômio`, abbr: `Dt`, testament: `AT`, division: `Pentateuco`, chapters: 34, genre: `Discursos Pactuais & Direito`, structure: `Três grandes discursos de Moisés nas campinas de Moabe (1–30), sucessão de Josué, cântico e bênção final (31–34).`, theme: `Renovação da aliança, centralização do culto e chamado ao amor exclusivo a Deus (Shemá).`, keyVerse: `Ouve, Israel, o Senhor nosso Deus é o único Senhor. Amarás, pois, o Senhor teu Deus de todo o teu coração. (Dt 6:4–5)`, note: `O Cambridge Companion destaca os paralelos com tratados de suserania do Oriente Próximo e o papel matriz da teologia deuteronômica sobre os Profetas Anteriores.` },
+
+      // LIVROS HISTÓRICOS (12)
+      { num: 6, name: `Josué`, abbr: `Js`, testament: `AT`, division: `Livros Históricos`, chapters: 24, genre: `Narrativa de Conquista & Aliança`, structure: `Entrada em Canaã (1–5), campanhas militares (6–12), partilha das tribos (13–21), renovação da aliança em Siquém (22–24).`, theme: `Cumprimento da promessa territorial e responsabilidade de fidelidade exclusiva à Torá.`, keyVerse: `Tão somente esforça-te e tem mui bom ânimo, para teres o cuidado de fazer conforme toda a lei. (Js 1:7)`, note: `Inaugura os "Profetas Anteriores" no cânon hebraico; Bullinger observa o paralelismo entre a travessia do Jordão e a do Mar Vermelho.` },
+      { num: 7, name: `Juízes`, abbr: `Jz`, testament: `AT`, division: `Livros Históricos`, chapters: 21, genre: `Ciclos Históricos & Crise Moral`, structure: `Prólogo duplo (1–2), ciclo dos 12 juízes libertadores (3–16), epílogo sobre a desintegração tribal (17–21).`, theme: `Espiral descendente da apostasia humana e misericórdia recorrente de Deus diante do clamor.`, keyVerse: `Naqueles dias não havia rei em Israel; cada um fazia o que parecia reto aos seus olhos. (Jz 21:25)`, note: `O refrão recorrente do livro prepara a transição narrativa para a instituição da monarquia.` },
+      { num: 8, name: `Rute`, abbr: `Rt`, testament: `AT`, division: `Livros Históricos`, chapters: 4, genre: `Novela Bíblica & Redenção Familiar`, structure: `Quatro cenas simétricas: luto em Moabe (1), colheita em Belém (2), eira de Boaz (3), resgate na porta da cidade e genealogia de Davi (4).`, theme: `Lealdade amorosa (hesed), acolhimento da estrangeira e figura do parente redentor (Goel).`, keyVerse: `O teu povo é o meu povo, o teu Deus é o meu Deus. (Rt 1:16)`, note: `Contraponto luminoso ao período sombrio dos Juízes, conectando Belém à linhagem davídica e messiânica.` },
+      { num: 9, name: `1 Samuel`, abbr: `1Sm`, testament: `AT`, division: `Livros Históricos`, chapters: 31, genre: `Historiografia Profética`, structure: `Ministério de Samuel (1–7), ascensão e declínio de Saul (8–15), unção e fuga de Davi no deserto (16–31).`, theme: `Transição da confederação tribal para a monarquia sob o crivo da obediência profética.`, keyVerse: `Eis que o obedecer é melhor do que o sacrificar; e o atender melhor é do que a gordura de carneiros. (1Sm 15:22)`, note: `O cântico de Ana (2:1–10) e as palavras finais de Davi (2Sm 22–23) formam uma moldura poética para os dois livros de Samuel.` },
+      { num: 10, name: `2 Samuel`, abbr: `2Sm`, testament: `AT`, division: `Livros Históricos`, chapters: 24, genre: `História Dinástica`, structure: `Consolidação do reino em Hebrom e Jerusalém (1–10), pecado com Bate-Seba e crises familiares (11–20), apêndice estrutural quiástico (21–24).`, theme: `Aliança eterna com a casa de Davi (cap. 7) contrastada com a fragilidade humana do rei.`, keyVerse: `A tua casa e o teu reino serão firmados para sempre diante de ti; teu trono será firme para sempre. (2Sm 7:16)`, note: `A Companion Bible destaca o quiasmo perfeito dos capítulos 21–24 (fome/praga nas pontas, cânticos e valentes no interior).` },
+      { num: 11, name: `1 Reis`, abbr: `1Rs`, testament: `AT`, division: `Livros Históricos`, chapters: 22, genre: `Anais Monárquicos & Ciclo Profético`, structure: `Reinado de Salomão e construção do Templo (1–11), cisão entre Israel e Judá (12–16), ministério de Elias contra Baal (17–22).`, theme: `Glória do Templo, tragédia da idolatria e confronto profético no Monte Carmelo.`, keyVerse: `Até quando coxeareis entre dois pensamentos? Se o Senhor é Deus, segui-o. (1Rs 18:21)`, note: `Avalia os reis não pelo êxito militar, mas pela fidelidade à aliança do Sinai.` },
+      { num: 12, name: `2 Reis`, abbr: `2Rs`, testament: `AT`, division: `Livros Históricos`, chapters: 25, genre: `Crônica do Declínio e Exílio`, structure: `Ministério de Eliseu (1–13), queda de Samaria diante da Assíria (14–17), reformas de Ezequias e Josias até o exílio babilônico (18–25).`, theme: `Consequências históricas da infidelidade e preservação de um remanescente na esperança.`, keyVerse: `O Senhor testificou contra Israel e contra Judá, pelo ministério de todos os profetas. (2Rs 17:13)`, note: `Termina na Babilônia com a libertação de Joaquim (25:27–30), um sinal discreto de esperança.` },
+      { num: 13, name: `1 Crônicas`, abbr: `1Cr`, testament: `AT`, division: `Livros Históricos`, chapters: 29, genre: `Historiografia Pós-Exílica`, structure: `Genealogias de Adão ao retorno do exílio (1–9), reinado de Davi focado na Arca, levitas e preparativos do Templo (10–29).`, theme: `Continuidade do povo de Deus no pós-exílio e centralidade do louvor litúrgico.`, keyVerse: `Tua é, Senhor, a magnificência, e o poder, e a honra, e a vitória, e a majestade. (1Cr 29:11)`, note: `Em vez de repetir os fracassos privados de Davi, o cronista enfoca o projeto do culto em Jerusalém.` },
+      { num: 14, name: `2 Crônicas`, abbr: `2Cr`, testament: `AT`, division: `Livros Históricos`, chapters: 36, genre: `História do Templo de Judá`, structure: `Salomão e a dedicação do Templo (1–9), história dos reis de Judá com ênfase em reavivamentos até o decreto de Ciro (10–36).`, theme: `Oração, arrependimento e busca pelo Senhor como pilares da restauração comunitária.`, keyVerse: `Se o meu povo, que se chama pelo meu nome, se humilhar, e orar, e buscar a minha face... então eu ouvirei dos céus. (2Cr 7:14)`, note: `No cânon hebraico fecha o conjunto das Escrituras com o edito de Ciro convidando à subida a Jerusalém.` },
+      { num: 15, name: `Esdras`, abbr: `Ed`, testament: `AT`, division: `Livros Históricos`, chapters: 10, genre: `Memórias & Documentos Oficiais`, structure: `Retorno sob Zorobabel e reconstrução do Templo (1–6), missão de Esdras o escriba e reforma comunitária (7–10).`, theme: `Fidelidade às promessas de retorno e reconstrução espiritual em torno da Lei.`, keyVerse: `Esdras tinha preparado o seu coração para buscar a lei do Senhor e para a cumprir, e para ensinar em Israel. (Ed 7:10)`, note: `Inclui cartas oficiais em aramaico imperial (caps. 4–7) preservadas dos arquivos persas.` },
+      { num: 16, name: `Neemias`, abbr: `Ne`, testament: `AT`, division: `Livros Históricos`, chapters: 13, genre: `Memórias de Reconstrução`, structure: `Reconstrução dos muros de Jerusalém em 52 dias (1–7), leitura pública da Torá e renovação da aliança (8–10), reformas civis (11–13).`, theme: `Liderança íntegra, resistência sob oposição e avivamento fundamentado na explicação da Palavra.`, keyVerse: `A alegria do Senhor é a vossa força. (Ne 8:10)`, note: `Neemias 8:8 é citado no Cambridge Companion como registro primordial da prática exegética pública.` },
+      { num: 17, name: `Ester`, abbr: `Et`, testament: `AT`, division: `Livros Históricos`, chapters: 10, genre: `Narrativa da Diáspora`, structure: `Ascensão de Ester em Susã (1–2), decreto de Hamã (3–4), banquetes e reversão providencial (5–8), instituição do Purim (9–10).`, theme: `Providência oculta de Deus preservando o povo judeu na diáspora persa.`, keyVerse: `Quem sabe se para tal tempo como este chegaste a este reino? (Et 4:14)`, note: `A Companion Bible dedica o Apêndice 60 às quatro ocorrências de acrósticos do nome YHWH escondidos no texto hebraico de Ester.` },
+
+      // POÉTICOS E SAPIENCIAIS (5)
+      { num: 18, name: `Jó`, abbr: `Jó`, testament: `AT`, division: `Poéticos e Sapienciais`, chapters: 42, genre: `Drama Sapiencial em Verso`, structure: `Prólogo em prosa (1–2), lamento e três ciclos de diálogos com os amigos (3–27), hino à sabedoria e discurso de Eliú (28–37), teofania divina e epílogo (38–42).`, theme: `O problema do sofrimento do justo e a soberania insondável de Deus além da retribuição simplista.`, keyVerse: `Eu sei que o meu Redentor vive, e que por fim se levantará sobre a terra. (Jó 19:25)`, note: `Como nota o Cambridge Companion, o paralelismo poético em Jó intensifica-se até um clímax dramático que precede a revelação na tempestade.` },
+      { num: 19, name: `Salmos`, abbr: `Sl`, testament: `AT`, division: `Poéticos e Sapienciais`, chapters: 150, genre: `Saltério Litúrgico & Poesia`, structure: `Dividido em 5 livros (1–41; 42–72; 73–89; 90–106; 107–150), encerrados por doxologias; inclui hinos, lamentos, salmos reais e de romagem.`, theme: `Toda a gama da experiência humana — angústia, confissão, gratidão e louvor — levada diante de Deus.`, keyVerse: `Lâmpada para os meus pés é tua palavra, e luz para o meu caminho. (Sl 119:105)`, note: `A Companion Bible relaciona os cinco livros do Saltério aos cinco livros do Pentateuco (Gênesis a Deuteronômio) e analisa seus títulos musicais nos apêndices.` },
+      { num: 20, name: `Provérbios`, abbr: `Pv`, testament: `AT`, division: `Poéticos e Sapienciais`, chapters: 31, genre: `Literatura Sapiencial & Aforismos`, structure: `Discursos paternos e Sabedoria personificada (1–9), coleções de Salomão, sábios, Ezequias, Agur e Lemuel (10–31).`, theme: `O temor do Senhor como princípio do conhecimento aplicado à vida ética cotidiana.`, keyVerse: `O temor do Senhor é o princípio da sabedoria, e o conhecimento do Santo a prudência. (Pv 9:10)`, note: `Emprega paralelismo antitético ("o sábio... mas o insensato") e culmina no acróstico alfabético de 31:10–31.` },
+      { num: 21, name: `Eclesiastes`, abbr: `Ec`, testament: `AT`, division: `Poéticos e Sapienciais`, chapters: 12, genre: `Reflexão Filosófica & Sapiencial`, structure: `Tese sobre a fugacidade "debaixo do sol" (1:1–11), investigação da sabedoria, prazer e trabalho (1:12–11:8), conclusão teocêntrica (11:9–12:14).`, theme: `Transitoriedade da existência humana ("hevel" — sopro/vaidade) e alegria recebida como dom de Deus.`, keyVerse: `De tudo o que se tem ouvido, o fim é: Teme a Deus, e guarda os seus mandamentos; porque isto é o dever de todo o homem. (Ec 12:13)`, note: `Bullinger enfatiza o contraste entre a perspectiva limitada "debaixo do sol" e a visão ética que reconhece o juízo divino.` },
+      { num: 22, name: `Cantares de Salomão`, abbr: `Ct`, testament: `AT`, division: `Poéticos e Sapienciais`, chapters: 8, genre: `Poesia Lírica Nupcial`, structure: `Diálogos poéticos entre a Sulamita, o Amado e o coro das filhas de Jerusalém, em cenas de anseio, encontro e celebração.`, theme: `Beleza do amor humano fiel e sua leitura tipológica da comunhão pactual.`, keyVerse: `As muitas águas não podem apagar este amor, nem os rios afogá-lo. (Ct 8:7)`, note: `O Cambridge Companion destaca como o paralelismo implícito cria uma narratividade de desejo, separação, convite e plenitude.` },
+
+      // PROFETAS MAIORES (5)
+      { num: 23, name: `Isaías`, abbr: `Is`, testament: `AT`, division: `Profetas Maiores`, chapters: 66, genre: `Oráculos Proféticos & Apocalípticos`, structure: `Juízo e esperança messiânica (1–35), transição histórica de Ezequias (36–39), Consolo de Israel e Cantos do Servo Sofredor (40–66).`, theme: `O Santo de Israel julga a injustiça e promete redenção universal através do Servo.`, keyVerse: `Mas ele foi ferido por causa das nossas transgressões, e moído por causa das nossas iniquidades. (Is 53:5)`, note: `A estrutura em 66 capítulos com duas grandes metades (1–39 e 40–66) é frequentemente comparada à própria divisão da Bíblia.` },
+      { num: 24, name: `Jeremias`, abbr: `Jr`, testament: `AT`, division: `Profetas Maiores`, chapters: 52, genre: `Profecia, Confissões & Biografia`, structure: `Vocação e oráculos contra Judá (1–25), conflitos e promessa da Nova Aliança (26–36), queda de Jerusalém e oráculos às nações (37–52).`, theme: `Chamado ao arrependimento antes da queda de Jerusalém e promessa da lei escrita no coração.`, keyVerse: `Eis que dias vêm, diz o Senhor, em que farei uma aliança nova com a casa de Israel e com a casa de Judá. (Jr 31:31)`, note: `O Cambridge Companion assinala a forte afinidade retórica e editorial de Jeremias com a teologia deuteronômica.` },
+      { num: 25, name: `Lamentações`, abbr: `Lm`, testament: `AT`, division: `Profetas Maiores`, chapters: 5, genre: `Elegia & Acróstico Poético`, structure: `Cinco poemas de luto sobre a destruição de Jerusalém (586 a.C.), sendo os quatro primeiros acrósticos alfabéticos hebraicos.`, theme: `Lamento honesto diante da ruína nacional sustentado pela fidelidade renovada de Deus.`, keyVerse: `As misericórdias do Senhor são a causa de não sermos consumidos; renovam-se cada manhã. (Lm 3:22–23)`, note: `O capítulo 3 tem 66 versículos (3 versos por letra do alfabeto), colocando a confissão de esperança exatamente no centro do livro.` },
+      { num: 26, name: `Ezequiel`, abbr: `Ez`, testament: `AT`, division: `Profetas Maiores`, chapters: 48, genre: `Visões Proféticas & Liturgia`, structure: `Visão da glória e juízo sobre Jerusalém (1–24), oráculos contra as nações (25–32), promessa de restauração, vale de ossos secos e novo templo (33–48).`, theme: `A glória de Deus não fica presa a um templo destruído, mas acompanha os exilados e renova o coração.`, keyVerse: `E dar-vos-ei um coração novo, e porei dentro de vós um espírito novo. (Ez 36:26)`, note: `O Cambridge Companion menciona a leitura holística de Moshe Greenberg, que trata os grandes blocos visionários de Ezequiel como unidades literárias coerentes.` },
+      { num: 27, name: `Daniel`, abbr: `Dn`, testament: `AT`, division: `Profetas Maiores`, chapters: 12, genre: `Narrativa de Corte & Apocalipse`, structure: `Narrativas de fidelidade na Babilônia (1–6, com 2–7 em aramaico formando quiasmo) e visões apocalípticas sobre o fim dos impérios (7–12).`, theme: `Soberania de Deus sobre os reinos da terra e vitória final do Filho do Homem e dos santos.`, keyVerse: `O Deus do céu levantará um reino que não será jamais destruído. (Dn 2:44)`, note: `Junto com Apocalipse, é um dos dois grandes livros apocalípticos da Bíblia estudados por James C. VanderKam.` },
+
+      // PROFETAS MENORES (12)
+      { num: 28, name: `Oséias`, abbr: `Os`, testament: `AT`, division: `Profetas Menores`, chapters: 14, genre: `Alegoria Profética`, structure: `Casamento simbólico com Gômer (1–3) e exortações sobre a infidelidade do Reino do Norte (4–14).`, theme: `Amor perseverante e ciumento de Deus pela esposa infiel, preferindo misericórdia a sacrifício.`, keyVerse: `Porque eu quero a misericórdia, e não o sacrifício; e o conhecimento de Deus, mais do que os holocaustos. (Os 6:6)`, note: `Inaugura os Doze Profetas Menores (Tratados na tradição hebraica como um único rolo).` },
+      { num: 29, name: `Joel`, abbr: `Jl`, testament: `AT`, division: `Profetas Menores`, chapters: 3, genre: `Liturgia Profética & Escatologia`, structure: `Praga de gafanhotos e convocação ao jejum (1:1–2:17), restauração e derramamento do Espírito (2:18–3:21).`, theme: `O "Dia do Senhor" como chamado ao arrependimento sincero e promessa pentecostal do Espírito.`, keyVerse: `Rasgai o vosso coração, e não os vossos vestidos, e convertei-vos ao Senhor vosso Deus. (Jl 2:13)`, note: `Citado integralmente por Pedro em Atos 2:17–21 na inauguração da igreja.` },
+      { num: 30, name: `Amós`, abbr: `Am`, testament: `AT`, division: `Profetas Menores`, chapters: 9, genre: `Oráculos de Justiça Social`, structure: `Oráculos contra oito nações culminando em Israel (1–2), denúncia da opressão (3–6), cinco visões e promessa de restauração (7–9).`, theme: `Culto sem justiça social e retidão é rejeitado por Deus.`, keyVerse: `Corra, porém, o juízo como as águas, e a justiça como o ribeiro impetuoso. (Am 5:24)`, note: `A série progressiva "por três transgressões... e por quatro" exemplifica o recurso numérico hebraico.` },
+      { num: 31, name: `Obadias`, abbr: `Ob`, testament: `AT`, division: `Profetas Menores`, chapters: 1, genre: `Oráculo contra Edom`, structure: `Um único capítulo (21 versículos): soberba de Edom, denúncia de sua cumplicidade na queda de Jerusalém e triunfo do Reino do Senhor.`, theme: `Juízo divino sobre a arrogância e solidariedade traída entre irmãos.`, keyVerse: `Como tu fizeste, assim se fará contigo; a tua recompensa tornará sobre a tua cabeça. (Ob 15)`, note: `O livro mais breve do Antigo Testamento; mantém paralelos textuais estreitos com Jeremias 49.` },
+      { num: 32, name: `Jonas`, abbr: `Jn`, testament: `AT`, division: `Profetas Menores`, chapters: 4, genre: `Narrativa Profética Satírica`, structure: `Fuga e tempestade (1), oração no ventre do peixe (2), pregação em Nínive e arrependimento (3), diálogo sobre a compaixão de Deus (4).`, theme: `Alcance universal da misericórdia divina, mesmo diante da resistência estreita do profeta.`, keyVerse: `Sabia que tu és Deus clemente e misericordioso, tardio em irar-se e grande em benignidade. (Jn 4:2)`, note: `Termina com uma pergunta aberta de Deus, convidando o leitor a responder.` },
+      { num: 33, name: `Miquéias`, abbr: `Mq`, testament: `AT`, division: `Profetas Menores`, chapters: 7, genre: `Processo Pactual (Rib)`, structure: `Três ciclos que alternam juízo sobre Samaria/Jerusalém e promessa de restauração em Belém (1–2; 3–5; 6–7).`, theme: `Ética da aliança (justiça, misericórdia e humildade) e nascimento do governante em Belém.`, keyVerse: `Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a benignidade, e andes humildemente com o teu Deus? (Mq 6:8)`, note: `Contemporâneo de Isaías em Judá; Miquéias 5:2 fundamenta a expectativa messiânica em Belém.` },
+      { num: 34, name: `Naum`, abbr: `Na`, testament: `AT`, division: `Profetas Menores`, chapters: 3, genre: `Oráculo Poético`, structure: `Hino teofânico (1, acróstico parcial) e descrição poética da queda de Nínive (2–3).`, theme: `Soberania moral de Deus julgando a brutalidade imperial da Assíria.`, keyVerse: `O Senhor é bom, uma fortaleza no dia da angústia; e conhece os que confiam nele. (Na 1:7)`, note: `Forma contraponto histórico com Jonas: cem anos após o arrependimento, Nínive retorna à violência.` },
+      { num: 35, name: `Habacuque`, abbr: `Hc`, testament: `AT`, division: `Profetas Menores`, chapters: 3, genre: `Diálogo Teológico & Salmo`, structure: `Dois questionamentos do profeta com respostas divinas (1–2:4), cinco "ais" contra a opressão (2:5–20) e oração lírica final (3).`, theme: `Perseverança da fé diante do silêncio aparente de Deus e do triunfo temporário dos ímpios.`, keyVerse: `Mas o justo pela sua fé viverá. (Hc 2:4)`, note: `Habacuque 2:4 torna-se versículo basilar da teologia paulina (Rm 1:17; Gl 3:11) e também de Hebreus 10:38.` },
+      { num: 36, name: `Sofonias`, abbr: `Sf`, testament: `AT`, division: `Profetas Menores`, chapters: 3, genre: `Profecia Escatológica`, structure: `Juízo universal e sobre Judá (1:1–2:3), oráculos às nações (2:4–15), restauração alegre de um remanescente humilde (3).`, theme: `Purificação pelo Dia do Senhor que conduz ao regozijo de Deus sobre seu povo restaurado.`, keyVerse: `O Senhor teu Deus está no meio de ti, poderoso para te salvar; ele se deleitará em ti com alegria. (Sf 3:17)`, note: `Exerceu ministério no reinado de Josias antes da grande reforma religiosa.` },
+      { num: 37, name: `Ageu`, abbr: `Ag`, testament: `AT`, division: `Profetas Menores`, chapters: 2, genre: `Oráculos Datados Pós-Exílicos`, structure: `Quatro mensagens rigorosamente datadas no ano 520 a.C. exortando à retomada da construção do Segundo Templo.`, theme: `Prioridade espiritual na reconstrução comunitária e promessa de glória futura maior.`, keyVerse: `A glória desta última casa será maior do que a da primeira, diz o Senhor dos Exércitos. (Ag 2:9)`, note: `Suas datas precisas (mês e dia) permitem situar o ministério com exatidão histórica sob Dario I.` },
+      { num: 38, name: `Zacarias`, abbr: `Zc`, testament: `AT`, division: `Profetas Menores`, chapters: 14, genre: `Visões Noturnas & Profecia Messiânica`, structure: `Oito visões noturnas (1–6), questões sobre jejuns (7–8) e dois oráculos messiânico-apocalípticos (9–14).`, theme: `Encorajamento à reconstrução, purificação sacerdotal e vinda do Rei humilde e transpassado.`, keyVerse: `Não por força nem por violência, mas pelo meu Espírito, diz o Senhor dos Exércitos. (Zc 4:6)`, note: `O Cambridge Companion destaca Zacarias 1–8 como texto essencial na transição da profecia clássica para a apocalíptica.` },
+      { num: 39, name: `Malaquias`, abbr: `Ml`, testament: `AT`, division: `Profetas Menores`, chapters: 4, genre: `Disputas Proféticas`, structure: `Seis controvérsias dialógicas ("Em que temos...?") entre Deus, os sacerdotes e o povo, culminando no mensageiro da aliança.`, theme: `Integridade no culto, fidelidade conjugal e anúncio do precursor que prepara o Dia do Senhor.`, keyVerse: `Eis que eu envio o meu mensageiro, que preparará o caminho diante de mim. (Ml 3:1)`, note: `Encerra o Antigo Testamento na ordem cristã, apontando diretamente para João Batista.` },
+
+      // EVANGELHOS E ATOS (5)
+      { num: 40, name: `Mateus`, abbr: `Mt`, testament: `NT`, division: `Evangelhos e Atos`, chapters: 28, genre: `Evangelho Sinótico`, structure: `Alternância entre narrativa e cinco grandes discursos de Jesus (Sermão do Monte, Missão, Parábolas, Comunidade, Discurso Escatológico).`, theme: `Jesus como o Messias prometido a Israel que cumpre as Escrituras e envia discípulos a todas as nações.`, keyVerse: `Ide, portanto, fazei discípulos de todas as nações... e eis que eu estou convosco todos os dias, até a consumação dos séculos. (Mt 28:19–20)`, note: `Os cinco discursos evocam a estrutura do Pentateuco; inclui sinais cósmicos na Paixão (27:51–54).` },
+      { num: 41, name: `Marcos`, abbr: `Mc`, testament: `NT`, division: `Evangelhos e Atos`, chapters: 16, genre: `Evangelho Sinótico`, structure: `Ministério na Galileia em ritmo imediato (1–8:26), confissão de Pedro e caminho da cruz para Jerusalém (8:27–16).`, theme: `O Filho de Deus revelado justamente na via da cruz e do serviço sacrificial.`, keyVerse: `Porque o Filho do Homem também não veio para ser servido, mas para servir e dar a sua vida em resgate de muitos. (Mc 10:45)`, note: `O Cambridge Companion destaca a força dramática e a confissão do centurião em 15:39.` },
+      { num: 42, name: `Lucas`, abbr: `Lc`, testament: `NT`, division: `Evangelhos e Atos`, chapters: 24, genre: `Evangelho Sinótico & Historiografia`, structure: `Prólogo historiográfico e infância (1–2), Galileia (3–9:50), grande viagem a Jerusalém (9:51–19:27), Paixão e Ressurreição (19:28–24).`, theme: `Salvação universal alcançando pobres, marginalizados, mulheres e gentios pela ação do Espírito.`, keyVerse: `Porque o Filho do Homem veio buscar e salvar o que se havia perdido. (Lc 19:10)`, note: `Forma uma obra em dois volumes com Atos dos Apóstolos; retrata Jesus na cruz como justo e misericordioso.` },
+      { num: 43, name: `João`, abbr: `Jo`, testament: `NT`, division: `Evangelhos e Atos`, chapters: 21, genre: `Evangelho Teológico`, structure: `Prólogo do Logos (1:1–18), Livro dos Sinais (1:19–12), Livro da Glória e Discursos de Despedida (13–20), epílogo na Galileia (21).`, theme: `Encarnação da Palavra eterna e fé como vida abundante em comunhão com o Pai e o Filho.`, keyVerse: `Estes, porém, foram escritos para que creiais que Jesus é o Cristo, o Filho de Deus, e para que, crendo, tenhais vida em seu nome. (Jo 20:31)`, note: `O capítulo 4 (mulher samaritana) é analisado por John Ashton no Cambridge Companion como laboratório de métodos diacrônicos e sincrônicos.` },
+      { num: 44, name: `Atos dos Apóstolos`, abbr: `At`, testament: `NT`, division: `Evangelhos e Atos`, chapters: 28, genre: `Historiografia Eclesial`, structure: `Expansão progressiva segundo 1:8: Jerusalém (1–7), Judeia e Samaria (8–12), missões de Paulo até Roma (13–28).`, theme: `Avanço irreprimível do Evangelho pelo poder do Espírito Santo da sinagoga ao coração do Império.`, keyVerse: `Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-eis testemunhas. (At 1:8)`, note: `A Companion Bible analisa o ponto de virada em Atos 28:25–28 para a compreensão das epístolas paulinas posteriores.` },
+
+      // EPÍSTOLAS PAULINAS (13)
+      { num: 45, name: `Romanos`, abbr: `Rm`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 16, genre: `Tratado Epistolar`, structure: `Condenação universal (1–3:20), justificação pela fé (3:21–5), vida no Espírito (6–8), Israel e os gentios (9–11), ética cristã (12–16).`, theme: `O evangelho como poder de Deus para salvação de judeus e gentios pela fé.`, keyVerse: `Porque não me envergonho do evangelho de Cristo, pois é o poder de Deus para salvação de todo aquele que crê. (Rm 1:16)`, note: `Abre a coleção paulina por ser a mais longa e teologicamente sistemática; foco central da obra de James Dunn.` },
+      { num: 46, name: `1 Coríntios`, abbr: `1Co`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 16, genre: `Epístola Pastoral & Comunitária`, structure: `Respostas a divisões e imoralidade (1–6), consultas sobre casamento, idolatria, ceia, dons espirituais e amor (7–14), ressurreição (15–16).`, theme: `A sabedoria da cruz como antídoto às facções comunitárias e fundamento dos dons no amor.`, keyVerse: `Agora, pois, permanecem a fé, a esperança e o amor, estes três; mas o maior destes é o amor. (1Co 13:13)`, note: `O Cambridge Companion destaca o uso frutífero de perspectivas sociológicas no estudo da igreja de Corinto.` },
+      { num: 47, name: `2 Coríntios`, abbr: `2Co`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 13, genre: `Apologia Apostólica`, structure: `Ministério da Nova Aliança e reconciliação (1–7), coleta para Jerusalém (8–9), defesa apaixonada do apostolado na fraqueza (10–13).`, theme: `O poder de Deus aperfeiçoa-se na fraqueza do apóstolo que carrega o tesouro em vasos de barro.`, keyVerse: `A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza. (2Co 12:9)`, note: `Retrata de modo íntimo as tensões pastorais e a teologia da reconciliação (5:17–21).` },
+      { num: 48, name: `Gálatas`, abbr: `Gl`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 6, genre: `Epístola Polêmica`, structure: `Defesa autobiográfica do evangelho recebido (1–2), argumento teológico sobre fé e lei (3–4), liberdade cristã e fruto do Espírito (5–6).`, theme: `Liberdade em Cristo contra a exigência de circuncisão e obras da lei para os gentios.`, keyVerse: `Já estou crucificado com Cristo; e vivo, não mais eu, mas Cristo vive em mim. (Gl 2:20)`, note: `Junto a Romanos, concentra o debate sobre Paulo e o judaísmo do primeiro século.` },
+      { num: 49, name: `Efésios`, abbr: `Ef`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 6, genre: `Epístola da Prisão / Circular`, structure: `Louvor trinitário e mistério da unidade judeu-gentio no Corpo de Cristo (1–3); andar digno, dons e armadura espiritual (4–6).`, theme: `A Igreja como plenitude cósmica e reconciliação em Cristo dos que estavam longe e perto.`, keyVerse: `Porque pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus. (Ef 2:8)`, note: `Bullinger agrupa Efésios, Filipenses e Colossenses como o ápice da revelação sobre o Corpo de Cristo.` },
+      { num: 50, name: `Filipenses`, abbr: `Fp`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 4, genre: `Epístola de Amizade e Alegria`, structure: `Gratidão na prisão (1), o hino da kenosis e exemplos de Timóteo e Epafrodito (2), conhecimento de Cristo acima de tudo (3), contentamento (4).`, theme: `Alegria perseverante no Evangelho e humildade modelada no esvaziamento de Cristo.`, keyVerse: `Porque para mim o viver é Cristo, e o morrer é ganho. (Fp 1:21)`, note: `Contém o hino Carmen Christi (2:5–11), peça-chave da cristologia apostólica.` },
+      { num: 51, name: `Colossenses`, abbr: `Cl`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 4, genre: `Epístola Cristológica`, structure: `Hino à supremacia cósmica de Cristo (1:15–20), alerta contra filosofias e ascetismos vazios (2), nova vida ressurreta (3–4).`, theme: `Suficiência absoluta de Cristo, em quem habita corporalmente toda a plenitude da divindade.`, keyVerse: `Ele é a imagem do Deus invisível, o primogênito de toda a criação. (Cl 1:15)`, note: `Partilha afinidade estrutural e emissário (Tíquico) com Efésios e Filemom.` },
+      { num: 52, name: `1 Tessalonicenses`, abbr: `1Ts`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 5, genre: `Epístola Escatológica Inicial`, structure: `Ação de graças pela perseverança na perseguição (1–3), santidade cotidiana e esperança na vinda do Senhor (4–5).`, theme: `Consolo e vigilância diante da Parusia (vinda de Cristo) e ressurreição dos que dormem.`, keyVerse: `Regozijai-vos sempre. Orai sem cessar. Em tudo dai graças. (1Ts 5:16–18)`, note: `Amplamente considerada uma das cartas mais antigas do Novo Testamento (c. 50–51 d.C.).` },
+      { num: 53, name: `2 Tessalonicenses`, abbr: `2Ts`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 3, genre: `Epístola Escatológica`, structure: `Encorajamento na tribulação (1), correção de alarmismos sobre o Dia do Senhor (2), exortação ao trabalho ordeiro (3).`, theme: `Equilíbrio entre esperança escatológica e responsabilidade disciplinada no presente.`, keyVerse: `O próprio Senhor da paz vos dê sempre paz de toda maneira. (2Ts 3:16)`, note: `Esclarece os sinais que precedem o Dia do Senhor para acalmar a comunidade agitada.` },
+      { num: 54, name: `1 Timóteo`, abbr: `1Tm`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 6, genre: `Epístola Pastoral`, structure: `Sã doutrina contra desvios (1), ordem no culto e qualificações de bispos e diáconos (2–3), cuidado pastoral e piedade (4–6).`, theme: `Organização eclesial, fidelidade ao depósito da fé e liderança exemplar.`, keyVerse: `Ninguém despreze a tua mocidade; mas sê o exemplo dos fiéis, na palavra, no trato, no amor. (1Tm 4:12)`, note: `O Cambridge Companion observa o debate entre autoria paulina tardia e tradição paulina da geração seguinte nas Pastorais.` },
+      { num: 55, name: `2 Timóteo`, abbr: `2Tm`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 4, genre: `Testamento Pastoral`, structure: `Chamado à coragem e sofrimento pelo Evangelho (1–2), tempos trabalhosos e suficiência das Escrituras (3), despedida final de Paulo (4).`, theme: `Perseverança na pregação da Palavra quando a carreira apostólica chega ao fim.`, keyVerse: `Toda a Escritura é divinamente inspirada, e proveitosa para ensinar, para redarguir, para corrigir, para instruir em justiça. (2Tm 3:16)`, note: `Representa o último testemunho epistolar atribuído a Paulo antes de seu martírio em Roma.` },
+      { num: 56, name: `Tito`, abbr: `Tt`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 3, genre: `Epístola Pastoral`, structure: `Constituição de presbíteros em Creta (1), ética geracional fundamentada na graça (2), boas obras e regeneração no Espírito (3).`, theme: `Vínculo inseparável entre a graça salvadora e uma vida transformada de boas obras.`, keyVerse: `Porque a graça de Deus se há manifestado, trazendo salvação a todos os homens. (Tt 2:11)`, note: `Sintetiza em poucas linhas a conexão entre cristologia, sã doutrina e testemunho público.` },
+      { num: 57, name: `Filemom`, abbr: `Fm`, testament: `NT`, division: `Epístolas Paulinas`, chapters: 1, genre: `Bilhete Pessoal Apostólico`, structure: `Saudação e elogio do amor de Filemom (1–7), intercessão em favor do escravo Onésimo (8–21), pedidos finais (22–25).`, theme: `Reconciliação fraterna em Cristo que subverte por dentro as barreiras sociais da escravidão.`, keyVerse: `Já não como servo, antes, mais do que servo, como irmão amado. (Fm 16)`, note: `A carta mais breve de Paulo (25 versículos), modelo de retórica persuasiva e ternura pastoral.` },
+
+      // EPÍSTOLAS GERAIS (8)
+      { num: 58, name: `Hebreus`, abbr: `Hb`, testament: `NT`, division: `Epístolas Gerais`, chapters: 13, genre: `Homilia Sacerdotal & Teológica`, structure: `Superioridade de Cristo sobre anjos e Moisés (1–4), sacerdócio segundo Melquisedeque e Nova Aliança (5–10:18), fé perseverante e ética (10:19–13).`, theme: `Sacrifício único e definitivo de Cristo como Sumo Sacerdote no santuário celestial.`, keyVerse: `Ora, a fé é o firme fundamento das coisas que se esperam, e a prova das coisas que se não veem. (Hb 11:1)`, note: `Frances Young (Cambridge Companion, cap. 19) examina a relação cronológica e teológica singular de Hebreus com a herança paulina e judaico-helenística.` },
+      { num: 59, name: `Tiago`, abbr: `Tg`, testament: `NT`, division: `Epístolas Gerais`, chapters: 5, genre: `Sabedoria Cristã & Exortação`, structure: `Provações e sabedoria (1), parcialidade, fé e obras (2), domínio da língua (3), humildade diante de Deus e oração (4–5).`, theme: `Fé autêntica manifesta-se na prática concreta da justiça, da misericórdia e do controle da fala.`, keyVerse: `Assim também a fé, se não tiver as obras, é morta em si mesma. (Tg 2:17)`, note: `Dialoga fortemente com a tradição dos Provérbios e com o Sermão do Monte.` },
+      { num: 60, name: `1 Pedro`, abbr: `1Pe`, testament: `NT`, division: `Epístolas Gerais`, chapters: 5, genre: `Epístola Circular aos Peregrinos`, structure: `Herança viva na esperança (1:1–2:10), conduta honrosa de estrangeiros e peregrinos (2:11–4:11), sofrimento e pastoreio humilde (4:12–5).`, theme: `Esperança viva em Cristo diante da provação e dignidade sacerdotal de toda a igreja.`, keyVerse: `Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido. (1Pe 2:9)`, note: `Retoma títulos sacerdotais de Êxodo 19:6 e o Servo Sofredor de Isaías 53.` },
+      { num: 61, name: `2 Pedro`, abbr: `2Pe`, testament: `NT`, division: `Epístolas Gerais`, chapters: 3, genre: `Testamento & Polêmica Escatológica`, structure: `Crescimento nas virtudes e testemunho da Transfiguração (1), denúncia de falsos mestres (2), paciência de Deus e novos céus (3).`, theme: `Conhecimento de Cristo frente ao ceticismo quanto à promessa de sua volta.`, keyVerse: `Mas o Senhor não retarda a sua promessa... antes é longânimo para conosco. (2Pe 3:9)`, note: `Reconhece expressamente as cartas de Paulo como Escritura (3:15–16).` },
+      { num: 62, name: `1 João`, abbr: `1Jo`, testament: `NT`, division: `Epístolas Gerais`, chapters: 5, genre: `Tratado Circular Joanino`, structure: `Desenvolvimento em espiral recorrendo a três critérios de comunhão: luz/verdade, justiça/obediência e amor fraterno.`, theme: `Certeza da vida eterna em quem confessa o Filho encarnado e ama o irmão.`, keyVerse: `Nisto está o amor, não em que nós tenhamos amado a Deus, mas em que ele nos amou a nós. (1Jo 4:10)`, note: `Bullinger aponta o padrão cíclico (em oposição à progressão linear paulina) típico da escrita joanina.` },
+      { num: 63, name: `2 João`, abbr: `2Jo`, testament: `NT`, division: `Epístolas Gerais`, chapters: 1, genre: `Carta Pastoral Breve`, structure: `Saudação à "senhora eleita" (1–3), apelo ao amor e à verdade (4–6), alerta contra o docetismo itinerante (7–11), despedida (12–13).`, theme: `Equilíbrio entre hospitalidade fraterna e discernimento doutrinário sobre a encarnação.`, keyVerse: `E o amor é este: que andemos segundo os seus mandamentos. (2Jo 6)`, note: `O livro com menor número de versículos do Novo Testamento (13 versículos).` },
+      { num: 64, name: `3 João`, abbr: `3Jo`, testament: `NT`, division: `Epístolas Gerais`, chapters: 1, genre: `Carta Pessoal de Recomendação`, structure: `Elogio à fidelidade de Gaio (1–8), crítica à ambição de Diótrefes (9–10), recomendação de Demétrio (11–12), despedida (13–15).`, theme: `Apoio prático aos missionários da verdade frente ao autoritarismo local.`, keyVerse: `Amado, não sigas o mal, mas o bem. Quem faz o bem é de Deus. (3Jo 11)`, note: `Oferece um retrato vivo dos desafios práticos de liderança nas igrejas domésticas.` },
+      { num: 65, name: `Judas`, abbr: `Jd`, testament: `NT`, division: `Epístolas Gerais`, chapters: 1, genre: `Exortação Apocalíptica Breve`, structure: `Propósito da carta (1–4), tríades históricas de juízo contra libertinagem (5–16), edificação na fé e doxologia final (17–25).`, theme: `Batalhar pela fé uma vez dada aos santos preservando a misericórdia e o louvor.`, keyVerse: `Ora, àquele que é poderoso para vos guardar de tropeçar, e apresentar-vos irrepreensíveis... glória e majestade. (Jd 24–25)`, note: `O Cambridge Companion destaca a citação de 1 Enoque 1:9 em Judas 14–15 como testemunho do diálogo com a literatura apocalíptica judaica.` },
+
+      // APOCALIPSE (1)
+      { num: 66, name: `Apocalipse`, abbr: `Ap`, testament: `NT`, division: `Apocalipse`, chapters: 22, genre: `Apocalipse Profético & Epistolar`, structure: `Visão inaugural e sete cartas às igrejas da Ásia (1–3), Trono e sete selos (4–7), sete trombetas (8–11), conflito cósmico e sete taças (12–16), queda da Babilônia e vitória do Cordeiro (17–20), Nova Jerusalém (21–22).`, theme: `Revelação de Jesus Cristo assegurando às igrejas perseguidas que o Cordeiro venceu e renovará toda a criação.`, keyVerse: `Eis que o tabernáculo de Deus está com os homens, pois com eles habitará, e eles serão o seu povo. (Ap 21:3)`, note: `A Companion Bible dedica extenso aparato à simetria setenária do livro; James C. VanderKam analisa seu diálogo com Daniel e a apocalíptica judaico-cristã.` }
+    ];
+
+    const CANON_SEGMENTS = [
+      { id: `Pentateuco`, label: `Pentateuco`, short: `Pent.`, books: 5, chapters: 187, cls: `seg-pentateuco`, colorVar: `var(--data-1)` },
+      { id: `Livros Históricos`, label: `Históricos`, short: `Hist.`, books: 12, chapters: 249, cls: `seg-historicos`, colorVar: `var(--data-2)` },
+      { id: `Poéticos e Sapienciais`, label: `Poéticos`, short: `Poét.`, books: 5, chapters: 243, cls: `seg-poeticos`, colorVar: `var(--data-4)` },
+      { id: `Profetas Maiores`, label: `Prof. Maiores`, short: `P.Mai.`, books: 5, chapters: 183, cls: `seg-profetas-maiores`, colorVar: `var(--primary)` },
+      { id: `Profetas Menores`, label: `Prof. Menores`, short: `P.Men.`, books: 12, chapters: 67, cls: `seg-profetas-menores`, colorVar: `var(--on-surface-variant)` },
+      { id: `Evangelhos e Atos`, label: `Evangelhos e Atos`, short: `Evang.`, books: 5, chapters: 117, cls: `seg-evangelhos`, colorVar: `var(--secondary)` },
+      { id: `Epístolas Paulinas`, label: `Ep. Paulinas`, short: `Paul.`, books: 13, chapters: 87, cls: `seg-paulinas`, colorVar: `var(--data-4)` },
+      { id: `Gerais e Apocalipse`, label: `Gerais & Apocalipse`, short: `Ger.+Ap.`, books: 9, chapters: 56, cls: `seg-gerais`, colorVar: `var(--on-surface)`, includesApocalypse: true }
+    ];
+
+    // =========================================================================
+    // APP STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    const APP_STATE = {
+      churchMode: `subtle`,
+      activeLensId: `bullinger`,
+      activePassageId: `gn1`,
+      activeVerseIndex: 0,
+      showChiasm: true,
+      selectedBookNum: 1,
+      studiedBooks: [],
+      notes: []
+    };
+
+    let filteredBooksCache = BOOKS.slice();
+    let onlyStudiedFilter = false;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (gemini_notebook_shim_api)
+    // =========================================================================
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            churchMode: APP_STATE.churchMode,
+            activeLensId: APP_STATE.activeLensId,
+            activePassageId: APP_STATE.activePassageId,
+            activeVerseIndex: APP_STATE.activeVerseIndex,
+            selectedBookNum: APP_STATE.selectedBookNum,
+            studiedBooks: APP_STATE.studiedBooks,
+            notes: APP_STATE.notes
+          });
+        }
+      } catch (err) {
+        // Silent fallback if outside host environment
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.churchMode === `string`) APP_STATE.churchMode = saved.churchMode;
+            if (typeof saved.activeLensId === `string`) APP_STATE.activeLensId = saved.activeLensId;
+            if (typeof saved.activePassageId === `string`) APP_STATE.activePassageId = saved.activePassageId;
+            if (typeof saved.activeVerseIndex === `number`) APP_STATE.activeVerseIndex = saved.activeVerseIndex;
+            if (typeof saved.selectedBookNum === `number`) APP_STATE.selectedBookNum = saved.selectedBookNum;
+            if (Array.isArray(saved.studiedBooks)) APP_STATE.studiedBooks = saved.studiedBooks.slice();
+            if (Array.isArray(saved.notes)) APP_STATE.notes = saved.notes.slice();
+          }
+        }
+      } catch (err) {
+        // Start with default state if no saved state
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & BACKDROP CONTROLS
+    // =========================================================================
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setChurchOpacity(mode, skipSave) {
+      APP_STATE.churchMode = mode;
+      const root = document.documentElement;
+      if (root) {
+        if (mode === `visible`) {
+          root.style.setProperty(`--church-opacity`, `0.15`);
+        } else if (mode === `off`) {
+          root.style.setProperty(`--church-opacity`, `0`);
+        } else {
+          root.style.setProperty(`--church-opacity`, `0.085`);
+        }
+      }
+
+      const btnSubtle = document.getElementById(`bg-mode-subtle`);
+      const btnVisible = document.getElementById(`bg-mode-visible`);
+      const btnOff = document.getElementById(`bg-mode-off`);
+      if (btnSubtle) btnSubtle.setAttribute(`aria-pressed`, mode === `subtle` ? `true` : `false`);
+      if (btnVisible) btnVisible.setAttribute(`aria-pressed`, mode === `visible` ? `true` : `false`);
+      if (btnOff) btnOff.setAttribute(`aria-pressed`, mode === `off` ? `true` : `false`);
+
+      if (!skipSave) persistAppState();
+    }
+
+    // =========================================================================
+    // SECTION I: HERMENEUTICAL LENSES
+    // =========================================================================
+    function renderLensList() {
+      const container = document.getElementById(`lens-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      HERMENEUTICAL_LENSES.forEach(function(lens) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `lens-btn`;
+        btn.setAttribute(`role`, `tab`);
+        btn.setAttribute(`aria-selected`, lens.id === APP_STATE.activeLensId ? `true` : `false`);
+        btn.onclick = function() { selectLens(lens.id); };
+
+        const meta = document.createElement(`span`);
+        meta.className = `lens-btn-meta`;
+        meta.textContent = lens.tag;
+
+        const title = document.createElement(`span`);
+        title.className = `lens-btn-title`;
+        title.textContent = lens.title;
+
+        btn.appendChild(meta);
+        btn.appendChild(title);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLensDetail() {
+      const panel = document.getElementById(`lens-detail`);
+      if (!panel) return;
+      const lens = HERMENEUTICAL_LENSES.find(function(l) { return l.id === APP_STATE.activeLensId; }) || HERMENEUTICAL_LENSES[0];
+
+      panel.innerHTML = `
+        <div>
+          <span class="tag">${lens.author}</span>
+          <h3 style="margin-top: var(--space-sm); font-size: 1.65rem; font-family: var(--font-headline); font-style: italic;">${lens.title}</h3>
+        </div>
+        <div>
+          <span class="lens-kv-label">Princípio Fundamental</span>
+          <p>${lens.principle}</p>
+        </div>
+        <div class="lens-detail-grid">
+          <div>
+            <span class="lens-kv-label">Pergunta ao Texto</span>
+            <p class="muted-ink" style="font-style: italic;">${lens.question}</p>
+          </div>
+          <div>
+            <span class="lens-kv-label">Aplicação no Curso Gilead</span>
+            <p>${lens.gileadNote}</p>
+          </div>
+        </div>
+        <div class="verse" style="margin-bottom: 0;">
+          ${lens.example}
+          <span class="verse-ref">Exemplo Documentado</span>
+        </div>
+      `;
+    }
+
+    function selectLens(id) {
+      APP_STATE.activeLensId = id;
+      renderLensList();
+      renderLensDetail();
+      persistAppState();
+    }
+
+    // =========================================================================
+    // SECTION II: HIGHLIGHTED PASSAGES & DOUBLE-MARGIN READER
+    // =========================================================================
+    function renderPassageTabs() {
+      const tabsEl = document.getElementById(`passage-tabs`);
+      if (!tabsEl) return;
+      tabsEl.innerHTML = ``;
+
+      PASSAGES.forEach(function(p) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `btn btn-secondary btn-sm btn-toggle`;
+        btn.setAttribute(`role`, `tab`);
+        btn.setAttribute(`aria-pressed`, p.id === APP_STATE.activePassageId ? `true` : `false`);
+        btn.textContent = p.ref;
+        btn.onclick = function() { selectPassage(p.id); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderPassageSpread() {
+      const passage = PASSAGES.find(function(p) { return p.id === APP_STATE.activePassageId; }) || PASSAGES[0];
+      const safeIndex = Math.min(APP_STATE.activeVerseIndex, passage.verses.length - 1);
+      APP_STATE.activeVerseIndex = safeIndex;
+      const activeVerse = passage.verses[safeIndex];
+
+      const divLabel = document.getElementById(`passage-division-label`);
+      const titleEl = document.getElementById(`passage-title`);
+      const tagEl = document.getElementById(`passage-theme-tag`);
+      const versesEl = document.getElementById(`passage-verses`);
+      const chiasmEl = document.getElementById(`chiasm-lines`);
+
+      if (divLabel) divLabel.textContent = passage.division;
+      if (titleEl) titleEl.textContent = passage.ref;
+      if (tagEl) tagEl.textContent = passage.theme;
+
+      if (versesEl) {
+        versesEl.innerHTML = ``;
+        passage.verses.forEach(function(v, idx) {
+          const row = document.createElement(`div`);
+          row.className = `verse-row` + (idx === safeIndex ? ` is-active` : ``);
+          row.setAttribute(`tabindex`, `0`);
+          row.setAttribute(`role`, `button`);
+          row.setAttribute(`aria-label`, `Selecionar versículo ${v.num} para comentário marginal`);
+          row.onclick = function() { selectVerse(passage.id, idx); };
+          row.onkeydown = function(ev) {
+            if (ev.key === `Enter` || ev.key === ` `) {
+              ev.preventDefault();
+              selectVerse(passage.id, idx);
+            }
+          };
+
+          const numSpan = document.createElement(`span`);
+          numSpan.className = `verse-num`;
+          numSpan.textContent = v.num;
+
+          const bodySpan = document.createElement(`span`);
+          bodySpan.innerHTML = v.html;
+
+          row.appendChild(numSpan);
+          row.appendChild(bodySpan);
+          versesEl.appendChild(row);
+        });
+      }
+
+      if (chiasmEl) {
+        chiasmEl.innerHTML = ``;
+        passage.chiasm.forEach(function(line) {
+          const li = document.createElement(`li`);
+          li.className = `chiasm-line`;
+          const parts = line.split(` · `);
+          if (parts.length > 1) {
+            const code = document.createElement(`span`);
+            code.className = `chiasm-code`;
+            code.textContent = parts[0];
+            li.appendChild(code);
+            li.appendChild(document.createTextNode(parts.slice(1).join(` · `)));
+          } else {
+            li.textContent = line;
+          }
+          chiasmEl.appendChild(li);
+        });
+        chiasmEl.style.display = APP_STATE.showChiasm ? `flex` : `none`;
+      }
+
+      const focusHead = document.getElementById(`margin-focus-heading`);
+      const origTerm = document.getElementById(`margin-original-term`);
+      const bullNote = document.getElementById(`margin-bullinger-note`);
+      const cambNote = document.getElementById(`margin-cambridge-note`);
+      const gileadQ = document.getElementById(`margin-gilead-question`);
+
+      if (focusHead) focusHead.textContent = activeVerse.focus;
+      if (origTerm) origTerm.textContent = activeVerse.original;
+      if (bullNote) bullNote.textContent = activeVerse.bullinger;
+      if (cambNote) cambNote.textContent = activeVerse.cambridge;
+      if (gileadQ) gileadQ.textContent = activeVerse.gilead;
+    }
+
+    function selectPassage(id) {
+      APP_STATE.activePassageId = id;
+      APP_STATE.activeVerseIndex = 0;
+      renderPassageTabs();
+      renderPassageSpread();
+      persistAppState();
+    }
+
+    function selectVerse(passageId, verseIdx) {
+      if (APP_STATE.activePassageId !== passageId) {
+        APP_STATE.activePassageId = passageId;
+        renderPassageTabs();
+      }
+      APP_STATE.activeVerseIndex = verseIdx;
+      renderPassageSpread();
+      persistAppState();
+    }
+
+    function toggleChiasm() {
+      APP_STATE.showChiasm = !APP_STATE.showChiasm;
+      const list = document.getElementById(`chiasm-lines`);
+      const btn = document.getElementById(`toggle-chiasm-btn`);
+      if (list) list.style.display = APP_STATE.showChiasm ? `flex` : `none`;
+      if (btn) btn.textContent = APP_STATE.showChiasm ? `Ocultar Estrutura` : `Mostrar Estrutura`;
+    }
+
+    function copyPassageToNotebook() {
+      const passage = PASSAGES.find(function(p) { return p.id === APP_STATE.activePassageId; }) || PASSAGES[0];
+      const v = passage.verses[APP_STATE.activeVerseIndex] || passage.verses[0];
+      const refInput = document.getElementById(`note-reference-input`);
+      const bodyInput = document.getElementById(`note-body-input`);
+      if (refInput) refInput.value = v.focus;
+      if (bodyInput && !bodyInput.value.trim()) {
+        bodyInput.value = `Termo-chave: ${v.original}. Questão de estudo: ${v.gilead}`;
+      }
+      scrollToSection(`secao-caderno`);
+      if (bodyInput) bodyInput.focus();
+    }
+
+    // =========================================================================
+    // SECTION III: CANONICAL BAR + ALL 66 BOOKS EXPLORER
+    // =========================================================================
+    function renderCanonBar() {
+      const track = document.getElementById(`canon-bar-track`);
+      const legend = document.getElementById(`canon-legend`);
+      const divSelect = document.getElementById(`filter-division`);
+      const currentDiv = divSelect ? divSelect.value : `all`;
+
+      if (track) {
+        track.innerHTML = ``;
+        CANON_SEGMENTS.forEach(function(seg) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `canon-segment ${seg.cls}`;
+          btn.style.width = ((seg.chapters / 1189) * 100).toFixed(2) + `%`;
+          const isPressed = currentDiv === seg.id || (seg.includesApocalypse && (currentDiv === `Epístolas Gerais` || currentDiv === `Apocalipse`));
+          btn.setAttribute(`aria-pressed`, isPressed ? `true` : `false`);
+          btn.title = `${seg.label}: ${seg.books} livros, ${seg.chapters} capítulos`;
+          btn.textContent = seg.chapters > 100 ? seg.short : ``;
+          btn.onclick = function() { filterBySegment(seg.id); };
+          track.appendChild(btn);
+        });
+      }
+
+      if (legend) {
+        legend.innerHTML = ``;
+        CANON_SEGMENTS.forEach(function(seg) {
+          const item = document.createElement(`button`);
+          item.type = `button`;
+          item.className = `canon-legend-item`;
+          item.onclick = function() { filterBySegment(seg.id); };
+
+          const sw = document.createElement(`span`);
+          sw.className = `swatch`;
+          sw.style.backgroundColor = seg.colorVar;
+
+          const txt = document.createElement(`span`);
+          txt.textContent = `${seg.label} (${seg.books} liv. · ${seg.chapters} cap.)`;
+
+          item.appendChild(sw);
+          item.appendChild(txt);
+          legend.appendChild(item);
+        });
+      }
+    }
+
+    function filterBySegment(segId) {
+      const divSelect = document.getElementById(`filter-division`);
+      const testSelect = document.getElementById(`filter-testament`);
+      if (testSelect) testSelect.value = `all`;
+      if (divSelect) {
+        divSelect.value = divSelect.value === segId ? `all` : segId;
+      }
+      applyBookFilters();
+    }
+
+    function toggleStudiedFilter() {
+      onlyStudiedFilter = !onlyStudiedFilter;
+      const btn = document.getElementById(`filter-studied-btn`);
+      if (btn) btn.setAttribute(`aria-pressed`, onlyStudiedFilter ? `true` : `false`);
+      applyBookFilters();
+    }
+
+    function resetBookFilters() {
+      const searchEl = document.getElementById(`book-search`);
+      const testEl = document.getElementById(`filter-testament`);
+      const divEl = document.getElementById(`filter-division`);
+      const sortEl = document.getElementById(`sort-books`);
+      const studiedBtn = document.getElementById(`filter-studied-btn`);
+
+      if (searchEl) searchEl.value = ``;
+      if (testEl) testEl.value = `all`;
+      if (divEl) divEl.value = `all`;
+      if (sortEl) sortEl.value = `canonical`;
+      onlyStudiedFilter = false;
+      if (studiedBtn) studiedBtn.setAttribute(`aria-pressed`, `false`);
+      applyBookFilters();
+    }
+
+    function applyBookFilters() {
+      const searchEl = document.getElementById(`book-search`);
+      const testEl = document.getElementById(`filter-testament`);
+      const divEl = document.getElementById(`filter-division`);
+      const sortEl = document.getElementById(`sort-books`);
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const testVal = testEl ? testEl.value : `all`;
+      const divVal = divEl ? divEl.value : `all`;
+      const sortVal = sortEl ? sortEl.value : `canonical`;
+
+      let list = BOOKS.filter(function(b) {
+        if (testVal !== `all` && b.testament !== testVal) return false;
+        if (divVal === `Gerais e Apocalipse`) {
+          if (b.division !== `Epístolas Gerais` && b.division !== `Apocalipse`) return false;
+        } else if (divVal !== `all` && b.division !== divVal) {
+          return false;
+        }
+        if (onlyStudiedFilter && !APP_STATE.studiedBooks.includes(b.num)) return false;
+        if (query) {
+          const hay = `${b.name} ${b.abbr} ${b.division} ${b.theme} ${b.genre}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sortVal === `chapters-desc`) {
+        list.sort(function(a, b) { return b.chapters - a.chapters || a.num - b.num; });
+      } else if (sortVal === `alpha`) {
+        list.sort(function(a, b) { return a.name.localeCompare(b.name, `pt-BR`); });
+      } else {
+        list.sort(function(a, b) { return a.num - b.num; });
+      }
+
+      filteredBooksCache = list;
+      renderCanonBar();
+      renderBooksGrid();
+    }
+
+    function renderBooksGrid() {
+      const grid = document.getElementById(`books-grid`);
+      const empty = document.getElementById(`books-empty-state`);
+      const countLabel = document.getElementById(`books-count-label`);
+
+      const totalChapters = filteredBooksCache.reduce(function(acc, b) { return acc + b.chapters; }, 0);
+      if (countLabel) {
+        countLabel.textContent = `Exibindo ${filteredBooksCache.length} de 66 livros · ${totalChapters.toLocaleString(`pt-BR`)} capítulos`;
+      }
+
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      if (filteredBooksCache.length === 0) {
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (empty) empty.hidden = true;
+
+      filteredBooksCache.forEach(function(b) {
+        const tile = document.createElement(`button`);
+        tile.type = `button`;
+        tile.className = `book-tile` + (b.num === APP_STATE.selectedBookNum ? ` is-selected` : ``);
+        tile.setAttribute(`role`, `listitem`);
+        tile.onclick = function() { selectBook(b.num); };
+
+        const top = document.createElement(`div`);
+        top.className = `book-tile-top`;
+
+        const numEl = document.createElement(`span`);
+        numEl.className = `book-num`;
+        numEl.textContent = String(b.num).padStart(2, `0`) + ` · ` + b.abbr;
+        top.appendChild(numEl);
+
+        if (APP_STATE.studiedBooks.includes(b.num)) {
+          const badge = document.createElement(`span`);
+          badge.className = `book-studied-badge`;
+          badge.textContent = `Estudado`;
+          top.appendChild(badge);
+        }
+
+        const titleEl = document.createElement(`span`);
+        titleEl.className = `book-title`;
+        titleEl.textContent = b.name;
+
+        const metaEl = document.createElement(`span`);
+        metaEl.className = `book-meta`;
+        metaEl.textContent = `${b.division} · ${b.chapters} ${b.chapters === 1 ? `cap.` : `caps.`}`;
+
+        tile.appendChild(top);
+        tile.appendChild(titleEl);
+        tile.appendChild(metaEl);
+        grid.appendChild(tile);
+      });
+    }
+
+    function renderBookDetail() {
+      const panel = document.getElementById(`book-detail-panel`);
+      if (!panel) return;
+      const b = BOOKS.find(function(item) { return item.num === APP_STATE.selectedBookNum; }) || BOOKS[0];
+      const isStudied = APP_STATE.studiedBooks.includes(b.num);
+
+      panel.innerHTML = `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="label-voice">Livro ${String(b.num).padStart(2, `0`)} · ${b.testament === `AT` ? `Antigo Testamento` : `Novo Testamento`}</span>
+            <span class="tag">${b.division}</span>
+          </div>
+          <h3 style="margin-top: var(--space-xs); font-family: var(--font-headline); font-style: italic; font-size: 2rem;">${b.name}</h3>
+          <p class="muted-ink" style="font-style: italic; margin-top: var(--space-xs);">${b.genre}</p>
+        </div>
+
+        <div class="book-detail-stats">
+          <div>
+            <span class="label-voice" style="font-size:0.7rem;">Ordem</span>
+            <div class="stat-num">${String(b.num).padStart(2, `0`)}</div>
+          </div>
+          <div>
+            <span class="label-voice" style="font-size:0.7rem;">Sigla</span>
+            <div class="stat-num">${b.abbr}</div>
+          </div>
+          <div>
+            <span class="label-voice" style="font-size:0.7rem;">Capítulos</span>
+            <div class="stat-num">${b.chapters}</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="lens-kv-label">Estrutura na Companion Bible</span>
+          <p>${b.structure}</p>
+        </div>
+
+        <div>
+          <span class="lens-kv-label">Tema Teológico Central</span>
+          <p>${b.theme}</p>
+        </div>
+
+        <div>
+          <span class="lens-kv-label">Nota Crítica &amp; Hermenêutica</span>
+          <p class="muted-ink">${b.note}</p>
+        </div>
+
+        <div class="verse" style="margin-block: var(--space-xs);">
+          ${b.keyVerse}
+          <span class="verse-ref">Versículo-Chave</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: var(--space-sm); margin-top: var(--space-xs);">
+          <button type="button" class="btn ${isStudied ? `btn-secondary` : `btn-primary`}" onclick="toggleBookStudied(${b.num})">
+            ${isStudied ? `Desmarcar Livro Estudado` : `Marcar como Estudado no Curso Gilead`}
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyBookToNotebook(${b.num})">
+            Abrir referência no Caderno Gilead
+          </button>
+        </div>
+      `;
+    }
+
+    function selectBook(num) {
+      APP_STATE.selectedBookNum = num;
+      renderBooksGrid();
+      renderBookDetail();
+      persistAppState();
+    }
+
+    function toggleBookStudied(num) {
+      const idx = APP_STATE.studiedBooks.indexOf(num);
+      if (idx >= 0) {
+        APP_STATE.studiedBooks.splice(idx, 1);
+      } else {
+        APP_STATE.studiedBooks.push(num);
+      }
+      updateStudiedCounter();
+      renderBooksGrid();
+      renderBookDetail();
+      persistAppState();
+    }
+
+    function copyBookToNotebook(num) {
+      const b = BOOKS.find(function(item) { return item.num === num; });
+      if (!b) return;
+      const refInput = document.getElementById(`note-reference-input`);
+      const bodyInput = document.getElementById(`note-body-input`);
+      if (refInput) refInput.value = `${b.name} (${b.abbr}) — ${b.division}`;
+      if (bodyInput && !bodyInput.value.trim()) {
+        bodyInput.value = `Estrutura: ${b.structure}`;
+      }
+      scrollToSection(`secao-caderno`);
+      if (bodyInput) bodyInput.focus();
+    }
+
+    function updateStudiedCounter() {
+      const el = document.getElementById(`hero-studied-count`);
+      if (el) el.textContent = `${APP_STATE.studiedBooks.length} / 66`;
+    }
+
+    // =========================================================================
+    // SECTION IV: GILEAD STUDY NOTEBOOK
+    // =========================================================================
+    function renderNotesList() {
+      const listEl = document.getElementById(`notes-list`);
+      const badgeEl = document.getElementById(`notes-count-badge`);
+      if (badgeEl) {
+        badgeEl.textContent = `${APP_STATE.notes.length} ${APP_STATE.notes.length === 1 ? `registro` : `registros`}`;
+      }
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      if (APP_STATE.notes.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+        empty.innerHTML = `<p style="margin-bottom:0;">Nenhuma anotação salva ainda. Selecione uma passagem ou livro acima e registre suas observações de estudo.</p>`;
+        listEl.appendChild(empty);
+        return;
+      }
+
+      APP_STATE.notes.forEach(function(note, idx) {
+        const card = document.createElement(`div`);
+        card.className = `note-entry`;
+
+        const top = document.createElement(`div`);
+        top.style.display = `flex`;
+        top.style.justifyContent = `space-between`;
+        top.style.alignItems = `baseline`;
+        top.style.gap = `var(--space-sm)`;
+
+        const ref = document.createElement(`strong`);
+        ref.style.fontFamily = `var(--font-headline)`;
+        ref.style.fontSize = `1.15rem`;
+        ref.style.color = `var(--primary)`;
+        ref.textContent = note.ref;
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `nav-link`;
+        delBtn.style.minHeight = `32px`;
+        delBtn.textContent = `Remover`;
+        delBtn.onclick = function() { deleteStudyNote(idx); };
+
+        top.appendChild(ref);
+        top.appendChild(delBtn);
+
+        const body = document.createElement(`p`);
+        body.style.margin = `var(--space-xs) 0 0`;
+        body.textContent = note.text;
+
+        card.appendChild(top);
+        card.appendChild(body);
+        listEl.appendChild(card);
+      });
+    }
+
+    function saveStudyNote() {
+      const refInput = document.getElementById(`note-reference-input`);
+      const bodyInput = document.getElementById(`note-body-input`);
+      const feedback = document.getElementById(`notebook-feedback`);
+
+      const refVal = refInput ? refInput.value.trim() : ``;
+      const bodyVal = bodyInput ? bodyInput.value.trim() : ``;
+
+      if (!refVal || !bodyVal) {
+        if (feedback) {
+          feedback.style.color = `var(--error)`;
+          feedback.textContent = `Preencha a referência bíblica e o texto da anotação antes de salvar.`;
+        }
+        return;
+      }
+
+      APP_STATE.notes.unshift({
+        ref: refVal,
+        text: bodyVal,
+        date: new Date().toLocaleDateString(`pt-BR`)
+      });
+
+      if (refInput) refInput.value = ``;
+      if (bodyInput) bodyInput.value = ``;
+      if (feedback) {
+        feedback.style.color = `var(--secondary)`;
+        feedback.textContent = `Anotação salva no Caderno do Curso Gilead.`;
+      }
+
+      renderNotesList();
+      persistAppState();
+    }
+
+    function deleteStudyNote(index) {
+      APP_STATE.notes.splice(index, 1);
+      renderNotesList();
+      persistAppState();
+    }
+
+    function exportGileadNotes() {
+      const feedback = document.getElementById(`notebook-feedback`);
+      const studiedNames = BOOKS
+        .filter(function(b) { return APP_STATE.studiedBooks.includes(b.num); })
+        .map(function(b) { return `${b.num}. ${b.name} (${b.abbr})`; });
+
+      const lines = [
+        `CADERNO DE ESTUDOS — CURSO GILEAD`,
+        `A Companion Bible & Os 66 Livros da Bíblia`,
+        `==================================================`,
+        ``,
+        `LIVROS MARCADOS COMO ESTUDADOS (${studiedNames.length}/66):`,
+        studiedNames.length ? studiedNames.join(`, `) : `Nenhum livro marcado ainda.`,
+        ``,
+        `ANOTAÇÕES EXEGÉTICAS (${APP_STATE.notes.length}):`,
+        ``
+      ];
+
+      if (APP_STATE.notes.length === 0) {
+        lines.push(`Nenhuma anotação registrada.`);
+      } else {
+        APP_STATE.notes.forEach(function(n, i) {
+          lines.push(`${i + 1}. [${n.ref}] (${n.date || `Sessão atual`})`);
+          lines.push(`   ${n.text}`);
+          lines.push(``);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `caderno-gilead-companion-bible.txt`
+        });
+        if (feedback) {
+          feedback.style.color = `var(--secondary)`;
+          feedback.textContent = `Caderno exportado em formato TXT.`;
+        }
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `caderno-gilead-companion-bible.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        if (feedback) {
+          feedback.style.color = `var(--secondary)`;
+          feedback.textContent = `Download do caderno iniciado.`;
+        }
+      }
+    }
+
+    function handleResetNotebook(btn) {
+      const feedback = document.getElementById(`notebook-feedback`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Limpeza`;
+        if (feedback) {
+          feedback.style.color = `var(--warning)`;
+          feedback.textContent = `Clique novamente em "Confirmar Limpeza" para apagar anotações e livros marcados.`;
+        }
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Limpar Progresso`;
+      APP_STATE.studiedBooks = [];
+      APP_STATE.notes = [];
+      updateStudiedCounter();
+      renderBooksGrid();
+      renderBookDetail();
+      renderNotesList();
+      persistAppState();
+      if (feedback) {
+        feedback.style.color = `var(--secondary)`;
+        feedback.textContent = `Progresso e anotações reiniciados.`;
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      targets.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      await loadAppState();
+
+      setChurchOpacity(APP_STATE.churchMode || `subtle`, true);
+      renderLensList();
+      renderLensDetail();
+      renderPassageTabs();
+      renderPassageSpread();
+      applyBookFilters();
+      renderBookDetail();
+      updateStudiedCounter();
+      renderNotesList();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
